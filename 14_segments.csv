@@ -1,0 +1,143 @@
+dimension,segment,sessions,view_item,add_to_cart,begin_checkout,purchase
+browser,<Other>,6532,1310,335,120,58
+browser,Android Webview,3207,645,176,74,36
+browser,Chrome,171514,34912,8842,3098,1634
+browser,Edge,5555,1091,276,87,47
+browser,Firefox,4704,945,233,80,44
+browser,Safari,60216,12171,3109,1089,587
+country,(not set),2019,416,95,31,13
+country,Albania,70,12,2,1,1
+country,Algeria,161,42,15,8,2
+country,Argentina,611,131,42,12,6
+country,Armenia,67,21,2,2,1
+country,Australia,2294,476,119,43,20
+country,Austria,672,154,34,14,9
+country,Azerbaijan,95,19,7,1,0
+country,Bahamas,68,12,3,2,1
+country,Bahrain,57,13,5,0,0
+country,Bangladesh,515,105,36,11,6
+country,Belarus,119,25,8,4,0
+country,Belgium,1068,208,59,22,8
+country,Bolivia,62,7,2,1,1
+country,Bosnia & Herzegovina,59,9,3,2,1
+country,Brazil,2533,479,128,52,30
+country,Bulgaria,271,58,14,5,2
+country,Cambodia,106,27,3,2,0
+country,Canada,18811,3871,1014,373,200
+country,Chile,418,85,19,7,4
+country,China,4479,920,245,80,39
+country,Colombia,1215,235,66,25,11
+country,Costa Rica,116,21,4,1,1
+country,Croatia,340,64,15,10,1
+country,Cyprus,94,19,7,2,2
+country,Czechia,665,126,42,22,9
+country,Denmark,672,153,52,15,7
+country,Dominican Republic,151,35,13,3,1
+country,Ecuador,220,49,11,3,2
+country,Egypt,531,109,23,8,4
+country,El Salvador,95,22,7,3,3
+country,Estonia,83,15,2,0,0
+country,Finland,413,85,25,7,5
+country,France,5015,1012,242,84,52
+country,Georgia,99,18,3,0,0
+country,Germany,4450,827,208,73,41
+country,Ghana,53,9,4,2,0
+country,Greece,923,205,57,16,11
+country,Guatemala,104,35,10,3,1
+country,Honduras,52,10,2,0,0
+country,Hong Kong,1514,311,78,26,15
+country,Hungary,384,79,20,5,1
+country,Iceland,85,20,6,1,1
+country,India,23523,4763,1172,405,228
+country,Indonesia,2231,411,94,34,15
+country,Iraq,185,55,14,5,4
+country,Ireland,1538,353,79,24,14
+country,Israel,1194,211,50,16,8
+country,Italy,3501,727,178,69,32
+country,Jamaica,86,18,3,0,0
+country,Japan,3277,688,171,61,33
+country,Jordan,133,22,4,2,2
+country,Kazakhstan,143,27,8,1,0
+country,Kenya,152,29,3,1,1
+country,Kosovo,61,15,1,1,1
+country,Kuwait,149,28,9,4,1
+country,Latvia,103,13,1,0,0
+country,Lebanon,102,12,1,0,0
+country,Lithuania,207,41,8,2,1
+country,Luxembourg,55,19,10,5,1
+country,Macao,70,9,2,1,1
+country,Malaysia,1265,248,79,22,17
+country,Malta,40,10,3,2,2
+country,Mexico,2125,443,116,32,18
+country,Mongolia,69,16,5,1,0
+country,Morocco,352,63,18,3,1
+country,Myanmar (Burma),85,12,1,0,0
+country,Nepal,109,18,3,1,0
+country,Netherlands,2814,576,143,48,28
+country,New Zealand,313,69,16,5,2
+country,Nigeria,336,60,11,3,1
+country,North Macedonia,112,17,6,3,2
+country,Norway,381,73,28,10,2
+country,Oman,52,7,3,0,0
+country,Pakistan,1103,186,42,17,9
+country,Palestine,87,16,3,2,1
+country,Panama,64,14,6,1,1
+country,Paraguay,46,8,4,1,1
+country,Peru,1178,219,58,27,11
+country,Philippines,1232,261,62,25,11
+country,Poland,2234,450,127,59,29
+country,Portugal,1112,208,49,15,10
+country,Puerto Rico,174,33,10,4,2
+country,Qatar,92,23,7,0,0
+country,Romania,656,126,23,6,2
+country,Russia,1623,359,82,26,19
+country,Saudi Arabia,551,107,27,6,4
+country,Serbia,217,45,9,4,2
+country,Singapore,3372,720,165,59,28
+country,Slovakia,337,64,11,0,0
+country,Slovenia,200,44,14,5,3
+country,South Africa,440,84,16,6,2
+country,South Korea,3195,627,157,57,25
+country,Spain,4567,918,244,93,55
+country,Sri Lanka,433,100,35,8,3
+country,Sweden,1374,300,70,27,12
+country,Switzerland,1339,280,66,25,12
+country,Taiwan,4303,860,223,72,39
+country,Thailand,1112,221,47,20,13
+country,Trinidad & Tobago,38,2,1,0,0
+country,Tunisia,128,27,8,2,2
+country,Turkey,2556,482,121,46,26
+country,Ukraine,949,183,56,17,8
+country,United Arab Emirates,790,139,29,11,8
+country,United Kingdom,7882,1607,409,143,82
+country,United States,110506,22495,5733,2003,1048
+country,Uruguay,121,33,13,5,3
+country,Venezuela,101,11,2,2,0
+country,Vietnam,1024,220,50,11,8
+first_touch_source,(data deleted) / (data deleted),14318,3661,1259,539,329
+first_touch_source,(data deleted) / referral,1,0,0,0,0
+first_touch_source,(direct) / (none),58409,11760,3033,1047,551
+first_touch_source,<Other> / (data deleted),233,59,18,5,3
+first_touch_source,<Other> / <Other>,37086,7054,1662,555,246
+first_touch_source,<Other> / cpc,1,1,1,0,0
+first_touch_source,<Other> / organic,7266,1409,331,108,57
+first_touch_source,<Other> / referral,24153,4925,1231,413,226
+first_touch_source,google / <Other>,1,0,0,0,0
+first_touch_source,google / cpc,11168,2064,474,152,75
+first_touch_source,google / organic,79517,15784,3706,1243,631
+first_touch_source,shop.googlemerchandisestore.com / referral,19575,4357,1256,486,288
+operating_system,<Other>,6461,1312,331,117,65
+operating_system,Android,21758,4318,1122,389,213
+operating_system,Macintosh,18640,3870,970,362,196
+operating_system,Web,146785,29723,7503,2608,1380
+operating_system,Windows,28951,5928,1500,519,264
+operating_system,iOS,29133,5923,1545,553,288
+session_medium,(blank),71362,4590,411,2,0
+session_medium,(data deleted),4285,1064,377,178,103
+session_medium,(none),24562,5428,1345,378,161
+session_medium,<Other>,16385,3465,777,200,52
+session_medium,affiliate,983,121,30,9,2
+session_medium,cpc,4992,990,224,56,26
+session_medium,email,174,113,36,15,10
+session_medium,organic,73952,18718,4495,1750,812
+session_medium,referral,55033,16585,5276,1960,1240

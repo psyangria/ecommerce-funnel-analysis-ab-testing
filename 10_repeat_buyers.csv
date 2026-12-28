@@ -1,0 +1,11 @@
+user_type,purchase_sessions_capped_at_3,users,sessions,purchase_sessions
+existing before 1 Nov or unknown,0,8178,17719,0
+existing before 1 Nov or unknown,1,709,3039,709
+existing before 1 Nov or unknown,2,99,656,198
+existing before 1 Nov or unknown,3,20,150,67
+one session,0,217279,217279,0
+one session,1,954,954,954
+two or more sessions,0,40278,109371,0
+two or more sessions,1,2394,9535,2394
+two or more sessions,2,209,1183,418
+two or more sessions,3,34,243,108
