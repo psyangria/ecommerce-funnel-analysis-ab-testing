@@ -1,5 +1,0 @@
-method,base,view_item,add_to_cart,begin_checkout,purchase
-any_order_session,360129,77020,15188,11106,4848
-any_order_user,270154,61252,12545,9715,4419
-ordered_session,360129,77020,15167,5416,2834
-ordered_session_strict,360129,77020,14380,5187,2778
