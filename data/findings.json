@@ -1,0 +1,877 @@
+{
+  "page_check": {
+    "view_events": 237429,
+    "views_with_6_or_more_products": 0.6463490138104444,
+    "cart_events": 50869,
+    "cart_events_with_no_product": 0,
+    "cart_events_with_6_or_more_products": 0.9620594074976901,
+    "named_product_pages": 33,
+    "views_on_named_product_pages": 29220,
+    "carts_on_named_product_pages": 0,
+    "carts_on_unnamed_pages": 236,
+    "start": {
+      "Listing page": {
+        "sessions": 36663,
+        "share": 0.7178407800446411,
+        "carted": 12128,
+        "cart_rate": 0.3307967160352399
+      },
+      "Product page": {
+        "sessions": 14411,
+        "share": 0.28215921995535886,
+        "carted": 843,
+        "cart_rate": 0.0584969814724863
+      }
+    },
+    "checkout_sessions": 6520,
+    "checkout_sessions_after_a_cart": 4548,
+    "share_of_checkouts_with_no_earlier_cart": 0.3024539877300614
+  },
+  "dependable_funnel": {
+    "sessions": 251728,
+    "saw_products": 51074,
+    "checkout": 6520,
+    "purchase": 3230,
+    "rates": {
+      "sessions_to_saw_products": 0.20289359944066612,
+      "saw_products_to_checkout": 0.12765790813329678,
+      "checkout_to_purchase": 0.495398773006135
+    },
+    "purchases_with_no_checkout": 1
+  },
+  "tracking": {
+    "days_before_fix": 25,
+    "days_before_fix_with_zero_carts": 18,
+    "days_before_fix_with_under_5_carts": 20,
+    "lowest_daily_carts_after_fix": 59,
+    "checkouts_before_fix": 3674,
+    "purchases_before_fix": 1223,
+    "no_cart_buyers_before": 0.9215044971381848,
+    "no_cart_buyers_after": 0.24082758620689657,
+    "no_cart_buyers_all": 0.41254125412541254,
+    "revenue_per_purchase_before_26_jan": 78.30585164237546,
+    "revenue_per_purchase_from_26_jan": 8.633858267716535,
+    "purchase_sessions_from_26_jan": 254
+  },
+  "funnel": {
+    "shortcut_users": {
+      "view_item": 61252,
+      "add_to_cart": 12545,
+      "begin_checkout": 9715,
+      "purchase": 4419
+    },
+    "shortcut_rates": {
+      "view_item_to_add_to_cart": 0.20480963886893488,
+      "add_to_cart_to_begin_checkout": 0.7744121163810282,
+      "begin_checkout_to_purchase": 0.45486361296963457
+    },
+    "clean_sessions": {
+      "sessions": 251728,
+      "view_item": 51074,
+      "add_to_cart": 12971,
+      "begin_checkout": 4548,
+      "purchase": 2406
+    },
+    "clean_rates": {
+      "sessions_to_view_item": 0.20289359944066612,
+      "view_item_to_add_to_cart": 0.25396483533696207,
+      "add_to_cart_to_begin_checkout": 0.35062832472438515,
+      "begin_checkout_to_purchase": 0.5290237467018469
+    },
+    "clean_any_order_checkout": 6520,
+    "clean_any_order_checkout_per_cart_upper_bound": 0.5026597795081336,
+    "by_month": {
+      "2020-11": {
+        "sessions_to_view_item": 0.23935203549782752,
+        "view_item_to_add_to_cart": 0.08463732367224235,
+        "add_to_cart_to_begin_checkout": 0.39526411657559196,
+        "begin_checkout_to_purchase": 0.4930875576036866,
+        "view_to_any_purchase": 0.0623602867494026
+      },
+      "2020-12": {
+        "sessions_to_view_item": 0.20975470750125608,
+        "view_item_to_add_to_cart": 0.30181259161274177,
+        "add_to_cart_to_begin_checkout": 0.35714285714285715,
+        "begin_checkout_to_purchase": 0.5227197346600332,
+        "view_to_any_purchase": 0.07561402881555897
+      },
+      "2021-01": {
+        "sessions_to_view_item": 0.19516460123165819,
+        "view_item_to_add_to_cart": 0.19603514695061247,
+        "add_to_cart_to_begin_checkout": 0.3384853168469861,
+        "begin_checkout_to_purchase": 0.5414220482713633,
+        "view_to_any_purchase": 0.04826213045924772
+      }
+    }
+  },
+  "counting_methods": [
+    {
+      "method": "Users, any order, all dates",
+      "view_item_to_add_to_cart": 0.20480963886893488,
+      "add_to_cart_to_begin_checkout": 0.7744121163810282,
+      "begin_checkout_to_purchase": 0.45486361296963457
+    },
+    {
+      "method": "Sessions, any order, all dates",
+      "view_item_to_add_to_cart": 0.19719553362762918,
+      "add_to_cart_to_begin_checkout": 0.7312351856728997,
+      "begin_checkout_to_purchase": 0.4365207995678012
+    },
+    {
+      "method": "Sessions, any order, 26 Nov on",
+      "view_item_to_add_to_cart": 0.26264009513856357,
+      "add_to_cart_to_begin_checkout": 0.5098792535675082,
+      "begin_checkout_to_purchase": 0.4877556512378902
+    },
+    {
+      "method": "Sessions, any order, Dec-Jan",
+      "view_item_to_add_to_cart": 0.25425852684340366,
+      "add_to_cart_to_begin_checkout": 0.5020791621746497,
+      "begin_checkout_to_purchase": 0.495398773006135
+    },
+    {
+      "method": "Sessions, in order, all dates",
+      "view_item_to_add_to_cart": 0.19692287717475981,
+      "add_to_cart_to_begin_checkout": 0.3570910529438913,
+      "begin_checkout_to_purchase": 0.5232644017725259
+    },
+    {
+      "method": "Sessions, in order, Dec-Jan",
+      "view_item_to_add_to_cart": 0.25396483533696207,
+      "add_to_cart_to_begin_checkout": 0.35062832472438515,
+      "begin_checkout_to_purchase": 0.5290237467018469
+    }
+  ],
+  "january_drop": {
+    "product": "Google Dino Game Tee",
+    "rate_before": 0.22022399310790436,
+    "rate_after": 0.18088548654407702,
+    "change": -0.03933850656382734,
+    "change_from_mix": -0.0420382600461094,
+    "change_from_rate": 0.0026997534822820607,
+    "product_sessions_before": 15,
+    "product_sessions_after": 1934,
+    "product_carts": 3,
+    "rate_before_without_product": 0.220580304174307,
+    "rate_after_without_product": 0.21328117723758963
+  },
+  "field_checks": {
+    "Device": {
+      "groups": 3,
+      "lowest": 0.2424511545293073,
+      "highest": 0.2582390311693468,
+      "p_value": 0.15895127413847243
+    },
+    "Country is the US": {
+      "groups": 2,
+      "lowest": 0.2532628853353861,
+      "highest": 0.25485663480773507,
+      "p_value": 0.6812263009028183
+    },
+    "First source": {
+      "groups": 6,
+      "lowest": 0.23002421307506055,
+      "highest": 0.3432795698924731,
+      "p_value": 2.1458909286918243e-45
+    },
+    "First or returning visit": {
+      "groups": 2,
+      "lowest": 0.21272269003838,
+      "highest": 0.3430693069306931,
+      "p_value": 1.9625977321537865e-217
+    },
+    "Browser": {
+      "groups": 6,
+      "lowest": 0.24656084656084656,
+      "highest": 0.27286821705426356,
+      "p_value": 0.8828632069714746
+    },
+    "Operating system": {
+      "groups": 6,
+      "lowest": 0.25064599483204136,
+      "highest": 0.2608475434745906,
+      "p_value": 0.7140306445349207
+    },
+    "cart_rate_by_country": {
+      "United States": 0.25485663480773507,
+      "India": 0.24606340541675414,
+      "Canada": 0.26194781710152415
+    }
+  },
+  "sources": {
+    "Organic search": {
+      "sessions": 86783,
+      "saw_products": 17193,
+      "checkouts": 1975,
+      "purchases": 919,
+      "revenue": 63714.0,
+      "share_of_purchases": 0.28452012383900926,
+      "purchase_rate": {
+        "rate": 0.01058963160987751,
+        "ci_low": 0.009929945769688513,
+        "ci_high": 0.011292643137347878
+      }
+    },
+    "Direct": {
+      "sessions": 58409,
+      "saw_products": 11760,
+      "checkouts": 1506,
+      "purchases": 728,
+      "revenue": 48517.0,
+      "share_of_purchases": 0.22538699690402478,
+      "purchase_rate": {
+        "rate": 0.012463832628533273,
+        "ci_low": 0.011595626891937442,
+        "ci_high": 0.013396162967315314
+      }
+    },
+    "Referral": {
+      "sessions": 43729,
+      "saw_products": 9282,
+      "checkouts": 1300,
+      "purchases": 691,
+      "revenue": 50748.0,
+      "share_of_purchases": 0.21393188854489165,
+      "purchase_rate": {
+        "rate": 0.01580187061217956,
+        "ci_low": 0.014674829799721791,
+        "ci_high": 0.017013974599727463
+      }
+    },
+    "Deleted by Google": {
+      "sessions": 14551,
+      "saw_products": 3720,
+      "checkouts": 753,
+      "purchases": 461,
+      "revenue": 28402.0,
+      "share_of_purchases": 0.14272445820433435,
+      "purchase_rate": {
+        "rate": 0.031681671362792936,
+        "ci_low": 0.028957098652228376,
+        "ci_high": 0.034653450555066835
+      }
+    },
+    "Other (masked)": {
+      "sessions": 37087,
+      "saw_products": 7054,
+      "checkouts": 770,
+      "purchases": 330,
+      "revenue": 20675.0,
+      "share_of_purchases": 0.1021671826625387,
+      "purchase_rate": {
+        "rate": 0.008897996602583115,
+        "ci_low": 0.007991810383733571,
+        "ci_high": 0.009905908640994134
+      }
+    },
+    "Paid search": {
+      "sessions": 11169,
+      "saw_products": 2065,
+      "checkouts": 216,
+      "purchases": 101,
+      "revenue": 5819.0,
+      "share_of_purchases": 0.03126934984520124,
+      "purchase_rate": {
+        "rate": 0.0090428865610171,
+        "ci_low": 0.0074483066544482205,
+        "ci_high": 0.01097506931301323
+      }
+    }
+  },
+  "visitors": {
+    "First session": {
+      "sessions": 188200,
+      "checkouts": 3194,
+      "purchases": 1172,
+      "sessions_with_checkout": 0.016971307120085016,
+      "purchases_per_checkout": 0.36693800876643706
+    },
+    "Returning session": {
+      "sessions": 63528,
+      "checkouts": 3326,
+      "purchases": 2058,
+      "sessions_with_checkout": 0.05235486714519582,
+      "purchases_per_checkout": 0.6187612748045701
+    }
+  },
+  "timing": {
+    "cart_to_checkout": {
+      "p25": 82.0,
+      "p50": 256.5,
+      "p75": 643.0,
+      "p90": 1358.6000000000004
+    },
+    "checkout_to_purchase": {
+      "p25": 113.0,
+      "p50": 198.0,
+      "p75": 369.0,
+      "p90": 731.0
+    }
+  },
+  "categories": {
+    "revenue": 217797.0,
+    "categories": {
+      "Apparel": {
+        "units": 3020,
+        "revenue": 96657.0,
+        "share": 0.4437939916527776
+      },
+      "Bags": {
+        "units": 679,
+        "revenue": 16563.0,
+        "share": 0.0760478794473753
+      },
+      "New": {
+        "units": 1346,
+        "revenue": 16483.0,
+        "share": 0.07568056492972815
+      },
+      "Campus Collection": {
+        "units": 1334,
+        "revenue": 12135.0,
+        "share": 0.055717020895604624
+      },
+      "Shop by Brand": {
+        "units": 860,
+        "revenue": 11471.0,
+        "share": 0.05266831039913314
+      },
+      "Accessories": {
+        "units": 1220,
+        "revenue": 11413.0,
+        "share": 0.05240200737383894
+      },
+      "Uncategorized Items": {
+        "units": 412,
+        "revenue": 10109.0,
+        "share": 0.046414780736190125
+      },
+      "Drinkware": {
+        "units": 682,
+        "revenue": 9585.0,
+        "share": 0.04400887064560118
+      },
+      "Lifestyle": {
+        "units": 457,
+        "revenue": 8020.0,
+        "share": 0.03682328039412848
+      },
+      "Clearance": {
+        "units": 581,
+        "revenue": 7147.0,
+        "share": 0.03281496072030377
+      },
+      "Office": {
+        "units": 1190,
+        "revenue": 5118.0,
+        "share": 0.0234989462664775
+      },
+      "Gift Cards": {
+        "units": 57,
+        "revenue": 2425.0,
+        "share": 0.011134221316179745
+      },
+      "Google": {
+        "units": 444,
+        "revenue": 1982.0,
+        "share": 0.009100217174708559
+      },
+      "Small Goods": {
+        "units": 145,
+        "revenue": 1239.0,
+        "share": 0.005688783592060496
+      },
+      "Stationery": {
+        "units": 315,
+        "revenue": 1018.0,
+        "share": 0.004674077237060198
+      },
+      "Writing Instruments": {
+        "units": 313,
+        "revenue": 623.0,
+        "share": 0.002860461806177312
+      },
+      "Notebooks & Journals": {
+        "units": 71,
+        "revenue": 450.0,
+        "share": 0.0020661441617653136
+      },
+      "Electronics Accessories": {
+        "units": 33,
+        "revenue": 332.0,
+        "share": 0.0015243552482357425
+      },
+      "Black Lives Matter": {
+        "units": 1,
+        "revenue": 58.0,
+        "share": 0.00026630302529419595
+      },
+      "Fun": {
+        "units": 17,
+        "revenue": 30.0,
+        "share": 0.00013774294411768756
+      }
+    },
+    "products_sold": 385,
+    "share_from_top_50": 0.5798886118725235,
+    "top_products": {
+      "Google Zip Hoodie F/C": 7128.0,
+      "Google Crewneck Sweatshirt Navy": 6402.0,
+      "Super G Unisex Joggers": 5427.0,
+      "Google Men's Tech Fleece Grey": 5311.0,
+      "Google Crewneck Sweatshirt Green": 5137.0,
+      "Google Black Cloud Zip Hoodie": 4681.0,
+      "Google Canteen Bottle Black": 4169.0,
+      "Google Sherpa Zip Hoodie Charcoal": 3935.0,
+      "Android Iconic Crewneck Sweatshirt": 3850.0,
+      "Google Men's Puff Jacket Black": 3749.0
+    }
+  },
+  "listing_pages": {
+    "Men's / Unisex": {
+      "sessions": 5102,
+      "rate": 0.12250098000784006,
+      "ci_low": 0.11378745265715648,
+      "ci_high": 0.13178254181546786
+    },
+    "Apparel": {
+      "sessions": 3197,
+      "rate": 0.05911792305286206,
+      "ci_low": 0.05145953064068006,
+      "ci_high": 0.06783455615903863
+    },
+    "YouTube": {
+      "sessions": 2873,
+      "rate": 0.03793943612948138,
+      "ci_low": 0.03154790897767244,
+      "ci_high": 0.04556494621304556
+    },
+    "Sale": {
+      "sessions": 2855,
+      "rate": 0.1436077057793345,
+      "ci_low": 0.1312224933056617,
+      "ci_high": 0.15695069527001343
+    },
+    "Home": {
+      "sessions": 2485,
+      "rate": 0.144466800804829,
+      "ci_low": 0.13119280700113042,
+      "ci_high": 0.15883830617500963
+    },
+    "New": {
+      "sessions": 1950,
+      "rate": 0.11846153846153847,
+      "ci_low": 0.10486316452139763,
+      "ci_high": 0.13356020228640275
+    },
+    "Drinkware": {
+      "sessions": 1764,
+      "rate": 0.16383219954648526,
+      "ci_low": 0.14729389954484862,
+      "ci_high": 0.18183146173547432
+    },
+    "Hats": {
+      "sessions": 1725,
+      "rate": 0.28695652173913044,
+      "ci_low": 0.26610222355319024,
+      "ci_high": 0.30875757851254093
+    },
+    "Bags": {
+      "sessions": 1594,
+      "rate": 0.0834378920953576,
+      "ci_low": 0.0708429328667679,
+      "ci_high": 0.09803581122330837
+    },
+    "Store search results": {
+      "sessions": 1484,
+      "rate": 0.12129380053908356,
+      "ci_low": 0.1056541458052786,
+      "ci_high": 0.13888901883343588
+    },
+    "Womens": {
+      "sessions": 1458,
+      "rate": 0.15706447187928668,
+      "ci_low": 0.13929151441766383,
+      "ci_high": 0.17663977623903557
+    },
+    "Eco-Friendly": {
+      "sessions": 1168,
+      "rate": 0.11215753424657535,
+      "ci_low": 0.09531684899429047,
+      "ci_high": 0.13154102228142714
+    },
+    "Men's T-Shirts": {
+      "sessions": 1088,
+      "rate": 0.035845588235294115,
+      "ci_low": 0.026331316875608305,
+      "ci_high": 0.04862595659987566
+    },
+    "Kids": {
+      "sessions": 1077,
+      "rate": 0.14206128133704735,
+      "ci_low": 0.12248167755823525,
+      "ci_high": 0.1641852117362983
+    },
+    "Google": {
+      "sessions": 992,
+      "rate": 0.12298387096774194,
+      "ci_low": 0.10398874589360405,
+      "ci_high": 0.14488767577515793
+    },
+    "Small Goods": {
+      "sessions": 861,
+      "rate": 0.11149825783972125,
+      "ci_low": 0.09217606501502557,
+      "ci_high": 0.13427175015764825
+    },
+    "Stationery": {
+      "sessions": 794,
+      "rate": 0.1070528967254408,
+      "ci_low": 0.08740791746517573,
+      "ci_high": 0.1304818109999917
+    },
+    "Lifestyle": {
+      "sessions": 740,
+      "rate": 0.0945945945945946,
+      "ci_low": 0.07555316575151166,
+      "ci_high": 0.1178233355378144
+    },
+    "Campus Collection": {
+      "sessions": 656,
+      "rate": 0.14176829268292682,
+      "ci_low": 0.1171576437011695,
+      "ci_high": 0.170550041657052
+    },
+    "Stickers": {
+      "sessions": 531,
+      "rate": 0.12617702448210924,
+      "ci_low": 0.10059331862634743,
+      "ci_high": 0.1571306415255628
+    },
+    "Notebooks": {
+      "sessions": 520,
+      "rate": 0.175,
+      "ci_low": 0.14475789059459201,
+      "ci_high": 0.21000871997317874
+    }
+  },
+  "drivers": {
+    "sessions": 36663,
+    "checkouts": 4360,
+    "train_sessions": 25344,
+    "test_sessions": 11319,
+    "test_rate": 0.1041611449774715,
+    "constant_brier": 0.09376750008709414,
+    "models": [
+      {
+        "model": "returning or not",
+        "auc": 0.6111799940778213,
+        "brier": 0.09187412111842128,
+        "top_tenth_lift": 1.5670850804572987,
+        "predicted_rate": 0.12510310057609833
+      },
+      {
+        "model": "logistic regression",
+        "auc": 0.6413944388401229,
+        "brier": 0.09168180082011664,
+        "top_tenth_lift": 1.737561831728489,
+        "predicted_rate": 0.1272976304570956
+      },
+      {
+        "model": "gradient boosting",
+        "auc": 0.6337835611029974,
+        "brier": 0.0917169910500354,
+        "top_tenth_lift": 1.8359321356303764,
+        "predicted_rate": 0.12671203825909932
+      }
+    ],
+    "odds": [
+      {
+        "factor": "Returning visitor",
+        "sessions": 13003,
+        "odds_ratio": 2.127796923228311,
+        "ci_low": 1.9900435749645475,
+        "ci_high": 2.2750857335274803,
+        "p_holm": 2.6881113097063854e-107
+      },
+      {
+        "factor": "4+ pages before first products",
+        "sessions": 11654,
+        "odds_ratio": 1.3193161237516138,
+        "ci_low": 1.2308566393354845,
+        "ci_high": 1.4141330344780825,
+        "p_holm": 5.045847792456595e-14
+      },
+      {
+        "factor": "First saw products in search results",
+        "sessions": 1484,
+        "odds_ratio": 1.268433270270046,
+        "ci_low": 1.014681696253218,
+        "ci_high": 1.5856430317694923,
+        "p_holm": 0.2208165901613508
+      },
+      {
+        "factor": "First saw products on the home page",
+        "sessions": 2485,
+        "odds_ratio": 1.1714638536629849,
+        "ci_low": 1.0374281645342094,
+        "ci_high": 1.3228169499862064,
+        "p_holm": 0.0962129201407263
+      },
+      {
+        "factor": "First saw products on the Sale page",
+        "sessions": 2855,
+        "odds_ratio": 1.1603588617475629,
+        "ci_low": 1.0336338261566433,
+        "ci_high": 1.3026205740987942,
+        "p_holm": 0.0962129201407263
+      },
+      {
+        "factor": "Clicked a promotion first",
+        "sessions": 2300,
+        "odds_ratio": 1.1313706874875291,
+        "ci_low": 0.9934323766140213,
+        "ci_high": 1.2884617641199783,
+        "p_holm": 0.3139791736194849
+      },
+      {
+        "factor": "On mobile",
+        "sessions": 14538,
+        "odds_ratio": 1.0436795453664736,
+        "ci_low": 0.9743151521931644,
+        "ci_high": 1.1179821959706264,
+        "p_holm": 0.8922796802400952
+      },
+      {
+        "factor": "First came from paid search",
+        "sessions": 1414,
+        "odds_ratio": 1.0373460931345093,
+        "ci_low": 0.8681244388668187,
+        "ci_high": 1.2395537652943733,
+        "p_holm": 1.0
+      },
+      {
+        "factor": "First came direct",
+        "sessions": 8400,
+        "odds_ratio": 1.0320435713442941,
+        "ci_low": 0.9526349990646067,
+        "ci_high": 1.1180713853668214,
+        "p_holm": 1.0
+      },
+      {
+        "factor": "First came from a referral",
+        "sessions": 6853,
+        "odds_ratio": 0.9589766231751722,
+        "ci_low": 0.8803853484457765,
+        "ci_high": 1.0445836762503746,
+        "p_holm": 1.0
+      },
+      {
+        "factor": "Used site search first",
+        "sessions": 1896,
+        "odds_ratio": 0.7926604921985979,
+        "ci_low": 0.6432420705108505,
+        "ci_high": 0.9767872542813177,
+        "p_holm": 0.20462161956967684
+      }
+    ]
+  },
+  "opportunity": {
+    "month": "2021-01",
+    "sessions": 118377,
+    "saw_products": 23103,
+    "checkouts": 2158,
+    "purchases": 1115,
+    "completion": 0.5166821130676552,
+    "revenue_per_purchase": 63.961761297798375,
+    "relative_scenarios": {
+      "5": {
+        "purchases": 55.75,
+        "revenue": 3565.8681923522595,
+        "revenue_if_new_shoppers_convert_half_as_well": 1782.9340961761297
+      },
+      "10": {
+        "purchases": 111.5,
+        "revenue": 7131.736384704519,
+        "revenue_if_new_shoppers_convert_half_as_well": 3565.8681923522595
+      },
+      "20": {
+        "purchases": 223.0,
+        "revenue": 14263.472769409038,
+        "revenue_if_new_shoppers_convert_half_as_well": 7131.736384704519
+      }
+    }
+  },
+  "no_cart_buyers": {
+    "purchase_sessions": 3230,
+    "without_cart": 812,
+    "share_without_cart": 0.2513931888544892,
+    "cart_in_earlier_session": 230,
+    "never_carted": 582,
+    "share_never_carted": 0.1801857585139319
+  },
+  "segments": {
+    "unknown_visitor_sessions": 0,
+    "visitor": {
+      "steps": {
+        "view_item_to_add_to_cart": {
+          "first session": 0.21272269003838,
+          "returning session": 0.3430693069306931,
+          "entering_first session": 34914,
+          "entering_returning session": 16160,
+          "diff": 0.13034661689231308,
+          "ci_low": 0.12076506762442119,
+          "ci_high": 0.14005872052259813
+        },
+        "add_to_cart_to_begin_checkout": {
+          "first session": 0.29433149320048474,
+          "returning session": 0.42604617604617606,
+          "entering_first session": 7427,
+          "entering_returning session": 5544,
+          "diff": 0.13171468284569132,
+          "ci_low": 0.1148414097711764,
+          "ci_high": 0.14939976630646512
+        },
+        "begin_checkout_to_purchase": {
+          "first session": 0.4240622140896615,
+          "returning session": 0.6261642675698561,
+          "entering_first session": 2186,
+          "entering_returning session": 2362,
+          "diff": 0.2021020534801946,
+          "ci_low": 0.1736212699877996,
+          "ci_high": 0.2304823499707938
+        }
+      },
+      "viewers": 41557,
+      "viewers_in_both_groups": 3844,
+      "first session": {
+        "sessions": 188200,
+        "purchases": 927,
+        "share_of_sessions": 0.7476323650924808,
+        "share_of_purchases": 0.385286783042394
+      },
+      "returning session": {
+        "sessions": 63528,
+        "purchases": 1479,
+        "share_of_sessions": 0.25236763490751923,
+        "share_of_purchases": 0.614713216957606
+      }
+    },
+    "from_26_nov": {
+      "view_item_to_add_to_cart": 0.26233377779379435,
+      "add_to_cart_to_begin_checkout": 0.35572498111134004,
+      "begin_checkout_to_purchase": 0.528673489090558
+    },
+    "shared_timestamps": {
+      "ordered_session": {
+        "view_item_to_add_to_cart": 0.19692287717475981,
+        "add_to_cart_to_begin_checkout": 0.3570910529438913,
+        "begin_checkout_to_purchase": 0.5232644017725259
+      },
+      "ordered_session_strict": {
+        "view_item_to_add_to_cart": 0.18670475201246428,
+        "add_to_cart_to_begin_checkout": 0.36070931849791377,
+        "begin_checkout_to_purchase": 0.5355696934644303
+      }
+    }
+  },
+  "revenue": {
+    "currencies": [
+      "USD"
+    ],
+    "null_revenue": 0,
+    "recoverable_from_value_param": 0,
+    "days_since_12_nov_where_zero_revenue_equals_missing_id": 80,
+    "days_since_12_nov": 81,
+    "before": {
+      "events": 5410,
+      "zero": 218,
+      "share_zero": 0.04029574861367837,
+      "average_when_recorded": 69.33204930662558
+    },
+    "late": {
+      "events": 282,
+      "zero": 232,
+      "share_zero": 0.8226950354609929,
+      "average_when_recorded": 43.86
+    }
+  },
+  "event_changes": {
+    "first_day_with_select_item": "2020-11-23",
+    "days_checkout_equals_shipping_before_dec": 16,
+    "days_checkout_equals_shipping_from_dec": 0,
+    "days_with_no_funnel_event_from_26_nov": 0
+  },
+  "checkout_events": {
+    "begin_checkout": 29211,
+    "add_shipping_info": 12230,
+    "add_payment_info": 8774,
+    "purchase": 3638
+  },
+  "buyers": {
+    "buyers": 4419,
+    "bought_more_than_once": 362,
+    "share_more_than_once": 0.08191898619597195,
+    "purchases_after_an_earlier_one": 429,
+    "purchases_in_returning_sessions": 3068,
+    "share_of_returning_purchases_that_repeat": 0.13983050847457626
+  },
+  "retention": {
+    "week1": {
+      "all_first_seen": {
+        "november": 0.03757451739870332,
+        "december_january": 0.016538079306917926
+      },
+      "confirmed_new": {
+        "november": 0.029796137707092305,
+        "december_january": 0.015717596553172293
+      }
+    },
+    "first_cohort_week1": {
+      "all_first_seen": 0.042683534216555435,
+      "confirmed_new": 0.023633677991137372
+    },
+    "first_cohort_existing_share": 0.1570375535411893,
+    "overall": {
+      "all_first_seen_week1": 0.02539103690685413,
+      "all_first_seen_week4": 0.010932957712710164,
+      "confirmed_new_week1": 0.02141703272033808,
+      "confirmed_new_week4": 0.00816104809074932
+    }
+  },
+  "test_design": {
+    "checkout": {
+      "baseline": 0.5166821130676552,
+      "users_per_session": 0.8964379947229552,
+      "users_per_week": 436.8255596220955,
+      "sizes": {
+        "5": {
+          "users_per_group": 5859,
+          "recruiting_weeks": 26.82535337478288
+        },
+        "10": {
+          "users_per_group": 1459,
+          "recruiting_weeks": 6.680012045367507
+        },
+        "15": {
+          "users_per_group": 645,
+          "recruiting_weeks": 2.9531238994256626
+        },
+        "20": {
+          "users_per_group": 360,
+          "recruiting_weeks": 1.6482551996794397
+        }
+      }
+    },
+    "listing page": {
+      "entrants_in_3_weeks": 13511,
+      "users_per_week": 4503.666666666667,
+      "baseline": 0.09740211679372364,
+      "purchase_baseline": 0.05365998075642069,
+      "users_per_group": 15191,
+      "recruiting_weeks": 6.746058766930648,
+      "users_per_group_to_rule_out_10pct_purchase_drop": 21807,
+      "recruiting_weeks_to_rule_out_10pct_purchase_drop": 9.684109244319442
+    }
+  }
+}

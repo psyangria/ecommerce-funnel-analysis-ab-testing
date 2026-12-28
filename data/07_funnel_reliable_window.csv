@@ -1,0 +1,13 @@
+period,device,visitor,sessions,view_item,add_to_cart,begin_checkout,purchase
+Dec-Jan,desktop,first session,109346,20410,4312,1252,523
+Dec-Jan,desktop,returning session,36776,9390,3183,1350,843
+Dec-Jan,mobile,first session,74603,13695,2947,884,383
+Dec-Jan,mobile,returning session,25381,6453,2256,961,604
+Dec-Jan,tablet,first session,4251,809,168,50,21
+Dec-Jan,tablet,returning session,1371,317,105,51,32
+from 26 Nov,desktop,first session,117269,22215,4942,1465,601
+from 26 Nov,desktop,returning session,40041,10175,3491,1509,948
+from 26 Nov,mobile,first session,80100,14885,3338,1023,451
+from 26 Nov,mobile,returning session,27646,6996,2478,1071,677
+from 26 Nov,tablet,first session,4553,870,186,52,21
+from 26 Nov,tablet,returning session,1496,357,124,59,40
