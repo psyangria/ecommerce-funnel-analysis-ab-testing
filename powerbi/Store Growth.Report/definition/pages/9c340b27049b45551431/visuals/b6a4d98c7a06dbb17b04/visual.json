@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Extra purchases a month"
                 }
               },
-              "queryRef": "Measures.Extra purchases a month",
+              "queryRef": "Key measures.Extra purchases a month",
               "nativeQueryRef": "Extra purchases a month"
             }
           ]
@@ -52,6 +52,13 @@
                       "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

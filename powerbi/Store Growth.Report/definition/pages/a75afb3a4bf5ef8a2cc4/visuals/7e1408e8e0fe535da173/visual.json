@@ -57,13 +57,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Return rate"
                 }
               },
-              "queryRef": "Measures.Return rate",
+              "queryRef": "Key measures.Return rate",
               "nativeQueryRef": "Return rate"
             }
           ]

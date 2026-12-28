@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Sessions starting here"
                 }
               },
-              "queryRef": "Measures.Sessions starting here",
+              "queryRef": "Key measures.Sessions starting here",
               "nativeQueryRef": "Sessions starting here"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Page checkout rate"
                 }
               },
-              "queryRef": "Measures.Page checkout rate",
+              "queryRef": "Key measures.Page checkout rate",
               "nativeQueryRef": "Page checkout rate"
             }
           ]
@@ -67,7 +67,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures"
+                    "Entity": "Key measures"
                   }
                 },
                 "Property": "Page checkout rate"

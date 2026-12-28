@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Sessions with a cart event"
                 }
               },
-              "queryRef": "Measures.Sessions with a cart event",
+              "queryRef": "Key measures.Sessions with a cart event",
               "nativeQueryRef": "Add to cart",
               "displayName": "Add to cart"
             },
@@ -54,13 +54,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Sessions with a checkout event"
                 }
               },
-              "queryRef": "Measures.Sessions with a checkout event",
+              "queryRef": "Key measures.Sessions with a checkout event",
               "nativeQueryRef": "Begin checkout",
               "displayName": "Begin checkout"
             }

@@ -1,5 +1,5 @@
-table Measures
-	lineageTag: b78f1686-f98a-dd2a-7527-e9b88cf3b758
+table 'Key measures'
+	lineageTag: da74cc77-ad9e-0261-0692-55a84985a142
 
 	/// All visits
 	measure Sessions =
@@ -263,13 +263,13 @@ table Measures
 	column Note
 		dataType: string
 		isHidden
-		lineageTag: 3bbe4176-96fd-cf6a-3a6e-35a1c8540c5c
+		lineageTag: caaf459b-7ea4-fc4d-9ca1-7fbd7b05aead
 		summarizeBy: none
 		sourceColumn: Note
 
 		annotation SummarizationSetBy = User
 
-	partition Measures = m
+	partition 'Key measures' = m
 		mode: import
 		source =
 				let

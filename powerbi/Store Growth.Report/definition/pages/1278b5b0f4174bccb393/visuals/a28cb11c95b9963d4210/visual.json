@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Key measures.Sessions",
               "nativeQueryRef": "Sessions"
             }
           ]
@@ -52,6 +52,13 @@
                       "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

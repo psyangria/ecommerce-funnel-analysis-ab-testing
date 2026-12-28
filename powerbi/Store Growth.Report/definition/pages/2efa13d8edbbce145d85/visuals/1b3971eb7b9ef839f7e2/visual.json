@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Cart rate"
                 }
               },
-              "queryRef": "Measures.Cart rate",
+              "queryRef": "Key measures.Cart rate",
               "nativeQueryRef": "All sessions",
               "displayName": "All sessions"
             },
@@ -54,13 +54,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Cart rate without the Dino Tee"
                 }
               },
-              "queryRef": "Measures.Cart rate without the Dino Tee",
+              "queryRef": "Key measures.Cart rate without the Dino Tee",
               "nativeQueryRef": "Without the Dino Tee",
               "displayName": "Without the Dino Tee"
             }

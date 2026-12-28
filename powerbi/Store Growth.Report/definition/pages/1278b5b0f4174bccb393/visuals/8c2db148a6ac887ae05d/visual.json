@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Revenue"
                 }
               },
-              "queryRef": "Measures.Revenue",
+              "queryRef": "Key measures.Revenue",
               "nativeQueryRef": "Revenue"
             }
           ]
@@ -52,6 +52,13 @@
                       "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

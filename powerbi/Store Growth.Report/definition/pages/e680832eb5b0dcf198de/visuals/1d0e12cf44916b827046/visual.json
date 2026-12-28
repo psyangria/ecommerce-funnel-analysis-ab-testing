@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "1d0e12cf44916b827046",
   "position": {
-    "x": 437,
+    "x": 382,
     "y": 88,
     "z": 4000,
-    "width": 405,
+    "width": 460,
     "height": 616,
     "tabOrder": 4000
   },
@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Units"
                 }
               },
-              "queryRef": "Measures.Units",
+              "queryRef": "Key measures.Units",
               "nativeQueryRef": "Units"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Item revenue"
                 }
               },
-              "queryRef": "Measures.Item revenue",
+              "queryRef": "Key measures.Item revenue",
               "nativeQueryRef": "Item revenue"
             },
             {
@@ -62,14 +62,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Revenue share"
                 }
               },
-              "queryRef": "Measures.Revenue share",
-              "nativeQueryRef": "Revenue share"
+              "queryRef": "Key measures.Revenue share",
+              "nativeQueryRef": "Share",
+              "displayName": "Share"
             }
           ]
         }
@@ -81,7 +82,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures"
+                    "Entity": "Key measures"
                   }
                 },
                 "Property": "Item revenue"

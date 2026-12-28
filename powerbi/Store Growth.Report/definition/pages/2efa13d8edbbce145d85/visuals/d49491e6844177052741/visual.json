@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Share of timed sessions"
                 }
               },
-              "queryRef": "Measures.Share of timed sessions",
+              "queryRef": "Key measures.Share of timed sessions",
               "nativeQueryRef": "Share of timed sessions"
             }
           ]
@@ -142,6 +142,13 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

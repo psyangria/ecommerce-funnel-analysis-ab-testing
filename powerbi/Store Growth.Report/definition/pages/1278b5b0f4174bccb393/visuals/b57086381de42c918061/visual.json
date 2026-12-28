@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Checkout completion"
                 }
               },
-              "queryRef": "Measures.Checkout completion",
+              "queryRef": "Key measures.Checkout completion",
               "nativeQueryRef": "Checkout completion"
             }
           ]
@@ -52,6 +52,13 @@
                       "Value": "'#F47230'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

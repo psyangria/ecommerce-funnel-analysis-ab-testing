@@ -6,7 +6,7 @@
     "y": 188,
     "z": 12000,
     "width": 400,
-    "height": 300,
+    "height": 360,
     "tabOrder": 12000
   },
   "visual": {
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Checkout completion"
                 }
               },
-              "queryRef": "Measures.Checkout completion",
+              "queryRef": "Key measures.Checkout completion",
               "nativeQueryRef": "Checkout completion"
             }
           ]

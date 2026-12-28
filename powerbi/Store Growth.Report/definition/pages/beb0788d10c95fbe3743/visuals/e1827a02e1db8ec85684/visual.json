@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Checkouts with no earlier cart"
                 }
               },
-              "queryRef": "Measures.Checkouts with no earlier cart",
+              "queryRef": "Key measures.Checkouts with no earlier cart",
               "nativeQueryRef": "Checkouts with no earlier cart"
             }
           ]
@@ -52,6 +52,13 @@
                       "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

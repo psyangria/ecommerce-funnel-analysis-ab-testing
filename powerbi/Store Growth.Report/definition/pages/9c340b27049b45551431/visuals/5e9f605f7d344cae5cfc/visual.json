@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Move the slider. Values are scenarios based on January 2021, not forecasts.",
+                    "value": "Pick an improvement. Values are scenarios based on January 2021, not forecasts.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "fontWeight": "normal",
@@ -104,7 +104,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'What is a better checkout worth, and how long is the test? Move the slider. Values are scenarios based on January 2021, not forecasts.'"
+                  "Value": "'What is a better checkout worth, and how long is the test? Pick an improvement. Values are scenarios based on January 2021, not forecasts.'"
                 }
               }
             }

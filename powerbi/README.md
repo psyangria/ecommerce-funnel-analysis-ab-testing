@@ -9,7 +9,19 @@
 | 3 Funnel | How much does the counting method change the answer? |
 | 4 Customers | Who reaches checkout, and can it be predicted? |
 | 5 Products | What sells, and which listing pages lead to checkout? |
-| 6 Decision | What is a better checkout worth, and how long is the test? Use the slider |
+| 6 Decision | What is a better checkout worth, and how long is the test? Pick an improvement and compare |
+
+![Overview](screenshots/1-overview.png)
+
+![Data checks](screenshots/2-data-checks.png)
+
+![Funnel](screenshots/3-funnel.png)
+
+![Customers](screenshots/4-customers.png)
+
+![Products](screenshots/5-products.png)
+
+![Decision](screenshots/6-decision.png)
 
 ## Open it
 
@@ -28,7 +40,7 @@ The data is stored inside the project, so there are no file paths or passwords t
 
 ## Model
 
-Three dimension tables (Date, Visitor, Source) filter the daily **Funnel** table. Date also filters Tracking, Order values and Session starts. The other tables hold finished results, such as model output, and stand alone. All 34 measures are in the **Measures** table, in folders by page topic.
+Three dimension tables (Date, Visitor, Source) filter the daily **Funnel** table. Date also filters Tracking, Order values and Session starts. The other tables hold finished results, such as model output, and stand alone. All 34 measures are in the **Key measures** table, in folders by page topic.
 
 ## Check it
 

@@ -3,7 +3,9 @@
 An e-commerce product analytics project on 4.3 million events from the Google Merchandise Store.
 **SQL (BigQuery) · Python · statistics · logistic regression · Power BI**
 
-**Read next:** [Report](REPORT.md) · [Test design](docs/TEST_DESIGN.md) · [Power BI dashboard](powerbi/README.md) · [Methods and limits](docs/METHODS.md) · [Definitions](docs/DEFINITIONS.md) · [Decision log](docs/DECISIONS.md)
+![Power BI dashboard, overview page](powerbi/screenshots/1-overview.png)
+
+**Read next:** [Report](REPORT.md) · [Test design](docs/TEST_DESIGN.md) · [Power BI dashboard](powerbi/README.md) · [Methods and limits](docs/METHODS.md) · [Definitions](docs/DEFINITIONS.md)
 
 ## Problem
 

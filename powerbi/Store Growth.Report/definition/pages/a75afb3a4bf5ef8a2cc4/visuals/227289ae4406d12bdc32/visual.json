@@ -34,13 +34,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Sessions"
                 }
               },
-              "queryRef": "Measures.Sessions",
+              "queryRef": "Key measures.Sessions",
               "nativeQueryRef": "Sessions"
             },
             {
@@ -48,13 +48,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Purchase rate"
                 }
               },
-              "queryRef": "Measures.Purchase rate",
+              "queryRef": "Key measures.Purchase rate",
               "nativeQueryRef": "Purchase rate"
             },
             {
@@ -62,28 +62,30 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Checkout completion"
                 }
               },
-              "queryRef": "Measures.Checkout completion",
-              "nativeQueryRef": "Checkout completion"
+              "queryRef": "Key measures.Checkout completion",
+              "nativeQueryRef": "Completion",
+              "displayName": "Completion"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Share of purchases"
                 }
               },
-              "queryRef": "Measures.Share of purchases",
-              "nativeQueryRef": "Share of purchases"
+              "queryRef": "Key measures.Share of purchases",
+              "nativeQueryRef": "Purchases share",
+              "displayName": "Purchases share"
             }
           ]
         }
@@ -95,7 +97,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures"
+                    "Entity": "Key measures"
                   }
                 },
                 "Property": "Purchase rate"

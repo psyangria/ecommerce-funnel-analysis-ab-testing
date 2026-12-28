@@ -21,6 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/"
+MEASURE_TABLE = "Key measures"  # "Measures" on its own is a reserved name in Power BI
 M_TYPES = {"string": "type text", "int64": "Int64.Type", "double": "type number", "dateTime": "type date"}
 
 
@@ -118,7 +119,7 @@ def table_tmdl(t: Table, measures: list[Measure] = ()) -> str:
     for c in t.data:
         kind = column_type(t.data[c])
         out += [f"\tcolumn {quote(c)}", f"\t\tdataType: {kind}"]
-        if t.is_date and kind == "dateTime":
+        if t.is_date and c == t.data.columns[0]:  # a table can only have one key
             out.append("\t\tisKey")
         if c in t.hidden:
             out.append("\t\tisHidden")
@@ -161,7 +162,7 @@ def col(table: str, name: str, label: str | None = None) -> dict:
 
 
 def mea(name: str, label: str | None = None) -> dict:
-    return _field("Measure", "Measures", name, label)
+    return _field("Measure", MEASURE_TABLE, name, label)
 
 
 def _field(kind: str, table: str, name: str, label: str | None) -> dict:
@@ -186,7 +187,7 @@ class Visual:
     alt: str = ""
     plain: bool = False  # no card background
     ignore_slicers: bool = False  # keep showing every value when a slicer on the page changes
-    start: str = ""  # slicer only: the value selected when the report opens
+    start: str | float = ""  # slicer only: the value selected when the report opens
 
 
 def only_filter(table: str, column: str, values: list) -> dict:
@@ -253,14 +254,14 @@ def write(root: Path, name: str, tables: list[Table], measures: list[Measure], l
     save(model / "definition.pbism", {"$schema": SCHEMA + "item/semanticModel/definitionProperties/1.0.0/schema.json",
                                       "version": "4.2", "settings": {}})
     save(model / "definition" / "database.tmdl", "database\n\tcompatibilityLevel: 1600\n")
-    everything = [*tables, Table("Measures", pd.DataFrame({"Note": ["This table only holds measures"]}), hidden={"Note"})]
+    everything = [*tables, Table(MEASURE_TABLE, pd.DataFrame({"Note": ["This table only holds measures"]}), hidden={"Note"})]
     save(model / "definition" / "model.tmdl", "\n".join([
         "model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3", "\tsourceQueryCulture: en-US",
         "\tdataAccessOptions", "\t\tlegacyRedirects", "\t\treturnErrorValuesAsNull", "",
         "annotation __PBI_TimeIntelligenceEnabled = 0", "",
         *(f"ref table {quote(t.name)}" for t in everything), ""]))
     for t in everything:
-        save(model / "definition" / "tables" / f"{t.name}.tmdl", table_tmdl(t, measures if t.name == "Measures" else ()))
+        save(model / "definition" / "tables" / f"{t.name}.tmdl", table_tmdl(t, measures if t.name == MEASURE_TABLE else ()))
     save(model / "definition" / "relationships.tmdl", "\n".join(
         f"relationship {tag('link', many, column)}\n\tfromColumn: {quote(many)}.{quote(column)}\n"
         f"\ttoColumn: {quote(one)}.{quote(column)}\n" for many, column, one in links))

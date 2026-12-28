@@ -105,6 +105,7 @@ def tables(f: dict) -> list[Table]:
 
     i = load("15_items")
     i = i[(i["event_name"] == "purchase") & (i["item_category"] != "(not set)")]
+    i["item_category"] = i["item_category"].fillna("No category")
     products = i.groupby(["item_category", "item_name"], as_index=False)[["quantity", "revenue"]].sum()
     products.columns = ["Category", "Product", "Units sold", "Product revenue"]
     products["Units sold"] = products["Units sold"].astype(int)
@@ -157,7 +158,8 @@ def tables(f: dict) -> list[Table]:
         Table("Assumptions", pd.DataFrame({"Users per checkout session": [first["users_per_session"]]}),
               hidden={"Users per checkout session"}, formats={"Users per checkout session": "0.000"},
               note="Turns sessions into users for test sizing."),
-        Table("Improvement", dax="GENERATESERIES(0.01, 0.3, 0.01)", note="Slider: relative lift in checkout completion."),
+        Table("Improvement", dax='SELECTCOLUMNS(GENERATESERIES(5, 30, 1), "Value", DIVIDE([Value], 100))',
+              note="Choices for the relative lift in checkout completion, 5% to 30%."),
     ]
 
 
@@ -290,7 +292,7 @@ def note(x: int, y: int, w: int, h: int, title: str, *text: str) -> Visual:
 
 def kpi(x: int, name: str, w: int = 196, y: int = 88, label: str = "", ink: str = INK) -> Visual:
     return Visual("card", x, y, w, 88, {"Values": [mea(name)]}, title=label or name,
-                  objects={"labels": [props(fontSize=24.0, color=color(ink))], "categoryLabels": [props(show=False)]})
+                  objects={"labels": [props(fontSize=24.0, color=color(ink), labelDisplayUnits=1.0)], "categoryLabels": [props(show=False)]})
 
 
 def slicer(x: int, y: int, table: str, column: str, title: str, start: str = "", w: int = 200) -> Visual:
@@ -299,7 +301,7 @@ def slicer(x: int, y: int, table: str, column: str, title: str, start: str = "",
 
 
 QUIET = {"categoryAxis": [props(showAxisTitle=False)], "valueAxis": [props(show=False, showAxisTitle=False, gridlineShow=False)],
-         "labels": [props(show=True, fontSize=9.0)]}
+         "labels": [props(show=True, fontSize=9.0, labelDisplayUnits=1.0)]}
 
 
 def bars(kind: str, x: int, y: int, w: int, h: int, category: dict, value: dict, title: str, subtitle: str,
@@ -337,21 +339,22 @@ def pages(f: dict) -> list[tuple[str, list[Visual]]]:
           for i, (name, label) in enumerate((
               ("Sessions", ""), ("Purchases", ""), ("Purchase rate", ""), ("Checkout completion", ""),
               ("Revenue", "Recorded revenue"), ("Average order value", "")))),
-        Visual("funnel", 20, 188, 400, 300, {"Category": [col("Step", "Step")], "Y": [mea("Sessions at step")]},
+        Visual("funnel", 20, 188, 400, 360, {"Category": [col("Step", "Step")], "Y": [mea("Sessions at step")]},
                "Sessions reaching each step", "The cart step is left out: its tracking is unreliable (page 2)",
-               {"dataPoint": [props(fill=color(BLUE))]}, (col("Step", "Step"), "Ascending")),
-        lines(432, 188, 400, 300, week, [mea("Checkout completion")], "Checkout completion by week",
+               {"dataPoint": [props(fill=color(BLUE))], "labels": [props(show=True, fontSize=9.0, labelDisplayUnits=1.0)]},
+               (col("Step", "Step"), "Ascending")),
+        lines(432, 188, 400, 360, week, [mea("Checkout completion")], "Checkout completion by week",
               "Purchases as a share of checkout sessions"),
-        bars("clusteredBarChart", 844, 188, 416, 300, col("Source", "Source"), mea("Purchases"), "Purchases by first source",
+        bars("clusteredBarChart", 844, 188, 416, 360, col("Source", "Source"), mea("Purchases"), "Purchases by first source",
              "The first source that ever brought the visitor", sort=(mea("Purchases"), "Descending")),
-        note(20, 500, 405, 204, "1. Fix the tracking",
+        note(20, 560, 405, 146, "1. Fix the tracking",
              f"The add-to-cart event was never sent from the {p['named_product_pages']} most-viewed product pages.",
              "Until that is fixed, a cart rate can't be used to judge a change."),
-        note(437, 500, 405, 204, "2. Test the checkout",
+        note(437, 560, 405, 146, "2. Test the checkout",
              "It is the one step with dependable events at both ends, and the result is a purchase.",
              f"A 10% better completion rate would be worth about {o['relative_scenarios']['10']['purchases']:.0f} "
              "purchases a month. That is a scenario, not a forecast."),
-        note(854, 500, 406, 204, "3. Don't act on January's cart rate",
+        note(854, 560, 406, 146, "3. Don't act on January's cart rate",
              f"One product page, the {jan['product']}, went from {jan['product_sessions_before']} to "
              f"{jan['product_sessions_after']:,} starting sessions between 4-17 and 18-31 January.",
              "Almost none of them added to cart. It explains the whole of that fall."),
@@ -399,8 +402,8 @@ def pages(f: dict) -> list[tuple[str, list[Visual]]]:
         bars("clusteredColumnChart", 20, 88, 300, 290, col("Visitor", "Visitor"), mea("Checkout completion"),
              "Checkout completion", "By visitor type, December and January", only=clean),
         Visual("tableEx", 332, 88, 440, 290, {"Values": [
-            col("Source", "Source"), mea("Sessions"), mea("Purchase rate"), mea("Checkout completion"),
-            mea("Share of purchases")]}, "First source", "December and January",
+            col("Source", "Source"), mea("Sessions"), mea("Purchase rate"), mea("Checkout completion", "Completion"),
+            mea("Share of purchases", "Purchases share")]}, "First source", "December and January",
             {"total": [props(totals=False)], "grid": [props(textSize=9.0, rowPadding=2)]},
             (mea("Purchase rate"), "Descending"), clean),
         Visual("pivotTable", 784, 88, 476, 290, {
@@ -423,10 +426,10 @@ def pages(f: dict) -> list[tuple[str, list[Visual]]]:
         heading("What sells, and which listing pages lead to checkout",
                 f"Apparel brings in {f['categories']['categories']['Apparel']['share']:.0%} of item revenue.", 900),
         slicer(1060, 12, "Products", "Category", "Category"),
-        bars("clusteredBarChart", 20, 88, 405, 616, col("Products", "Category"), revenue, "Item revenue by category",
+        bars("clusteredBarChart", 20, 88, 350, 616, col("Products", "Category"), revenue, "Item revenue by category",
              "Labels as recorded on the order, December and January", sort=(revenue, "Descending")),
-        Visual("tableEx", 437, 88, 405, 616, {"Values": [
-            col("Products", "Product"), mea("Units"), mea("Item revenue"), mea("Revenue share")]},
+        Visual("tableEx", 382, 88, 460, 616, {"Values": [
+            col("Products", "Product"), mea("Units"), mea("Item revenue"), mea("Revenue share", "Share")]},
             "Products by revenue", "December and January", {"grid": [props(textSize=9.0, rowPadding=2)]},
             (revenue, "Descending")),
         Visual("tableEx", 854, 88, 406, 430, {"Values": [
@@ -440,9 +443,10 @@ def pages(f: dict) -> list[tuple[str, list[Visual]]]:
     ]
     decision = [
         heading("What is a better checkout worth, and how long is the test?",
-                "Move the slider. Values are scenarios based on January 2021, not forecasts.", 900),
-        Visual("slicer", 960, 8, 300, 76, {"Values": [col("Improvement", "Value")]}, title="Relative improvement",
-               start="", objects={"data": [props(mode="Single")], "header": [props(show=False)]}),
+                "Pick an improvement. Values are scenarios based on January 2021, not forecasts.", 900),
+        Visual("slicer", 1000, 12, 260, 64, {"Values": [col("Improvement", "Value")]}, title="Relative improvement",
+               start=0.1, objects={"data": [props(mode="Dropdown")], "header": [props(show=False)],
+                                   "selection": [props(singleSelect=True)]}),
         *(kpi(20 + 250 * i, name, 238, 96, label) for i, (name, label) in enumerate((
             ("January completion", "Completion in January"), ("Completion after improvement", "After the improvement"),
             ("Extra purchases a month", ""), ("Extra revenue a month", ""), ("Weeks of recruiting", "Weeks to recruit a test")))),

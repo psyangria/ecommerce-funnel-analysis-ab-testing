@@ -191,4 +191,4 @@ Categories are the labels recorded on the order. Some products are filed under a
 - Three months including the holidays is too short to separate season from trend.
 - Everything about the store is an observed pattern, not proof of cause.
 
-More detail: [methods](docs/METHODS.md), [definitions](docs/DEFINITIONS.md), [decision log](docs/DECISIONS.md).
+More detail: [methods](docs/METHODS.md) and [definitions](docs/DEFINITIONS.md).

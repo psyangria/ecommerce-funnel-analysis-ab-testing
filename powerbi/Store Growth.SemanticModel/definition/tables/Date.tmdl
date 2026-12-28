@@ -15,7 +15,6 @@ table Date
 
 	column Week
 		dataType: dateTime
-		isKey
 		formatString: d mmm yyyy
 		lineageTag: f5e73c42-3122-5757-6199-ce937eb49faf
 		summarizeBy: none

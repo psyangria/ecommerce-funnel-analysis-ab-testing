@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures"
+                      "Entity": "Key measures"
                     }
                   },
                   "Property": "Weeks of recruiting"
                 }
               },
-              "queryRef": "Measures.Weeks of recruiting",
+              "queryRef": "Key measures.Weeks of recruiting",
               "nativeQueryRef": "Weeks of recruiting"
             }
           ]

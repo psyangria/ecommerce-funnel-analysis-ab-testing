@@ -1,4 +1,4 @@
-/// Slider: relative lift in checkout completion.
+/// Choices for the relative lift in checkout completion, 5% to 30%.
 table Improvement
 	lineageTag: 03d82351-2e0b-e9ee-e842-387bed6a168a
 
@@ -14,4 +14,4 @@ table Improvement
 
 	partition Improvement = calculated
 		mode: import
-		source = GENERATESERIES(0.01, 0.3, 0.01)
+		source = SELECTCOLUMNS(GENERATESERIES(5, 30, 1), "Value", DIVIDE([Value], 100))

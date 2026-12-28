@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from src.findings import RESULTS
-from src.pbip import unpack
+from src.pbip import MEASURE_TABLE, unpack
 from src.powerbi import LINKS, MEASURES, NAME, OUT, build, expected, pages, tables
 from src.stats import sample_size_per_arm
 
@@ -35,6 +35,29 @@ def test_published_files_are_current(tmp_path):
     assert (OUT / "expected_values.csv").read_text() == (tmp_path / "expected_values.csv").read_text()
 
 
+def test_names_are_accepted_by_power_bi():
+    names = [*TABLES, MEASURE_TABLE]
+    assert "measures" not in {n.lower() for n in names}
+    assert len({n.lower() for n in names}) == len(names)
+    for t in TABLES.values():
+        columns = ["Value"] if t.dax else [c.lower() for c in t.data.columns]
+        assert len(set(columns)) == len(columns)
+    assert len({n.lower() for n in NAMES}) == len(NAMES)
+    for t in TABLES.values():  # a sort column must have exactly one value for each label
+        for label, order in t.sort_by.items():
+            assert (t.data.groupby(label)[order].nunique() == 1).all()
+
+
+def test_product_table_adds_up_to_the_reported_revenue():
+    assert stored("Products")["Product revenue"].sum() == FINDINGS["categories"]["revenue"]
+
+
+def test_only_the_date_table_has_a_key():
+    folder = OUT / f"{NAME}.SemanticModel" / "definition" / "tables"
+    keys = {p.stem: p.read_text().count("\tisKey") for p in folder.glob("*.tmdl")}
+    assert {name: n for name, n in keys.items() if n} == {"Date": 1}
+
+
 def test_every_measure_refers_to_things_that_exist():
     assert len(NAMES) == len(MEASURES)
     for m in MEASURES:
@@ -52,11 +75,12 @@ def test_every_visual_refers_to_things_that_exist():
         for v in visuals:
             for field in [f for fs in v.roles.values() for f in fs] + ([v.sort[0]] if v.sort else []):
                 table, name = field["queryRef"].split(".", 1)
-                assert name in NAMES if table == "Measures" else (table, name) in COLUMNS, field["queryRef"]
+                assert name in NAMES if table == MEASURE_TABLE else (table, name) in COLUMNS, field["queryRef"]
                 used.add(name)
             if v.only or v.start:
                 table, column, values = v.only or (*v.roles["Values"][0]["queryRef"].split(".", 1), [v.start])
-                assert set(values) <= set(TABLES[table].data[column])
+                data = TABLES[table].data
+                assert (values == [0.1]) if data is None else (set(values) <= set(data[column]))
     inner = {n for m in MEASURES for n in re.findall(r"(?<!['\w])\[([^\]]+)\]", m.dax)}
     assert NAMES <= used | inner, NAMES - used - inner
 
