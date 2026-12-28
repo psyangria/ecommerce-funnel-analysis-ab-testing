@@ -1,0 +1,42 @@
+/// Sessions logging each event, by day.
+table Tracking
+	lineageTag: 4cda4d01-6d0f-ade4-c46d-a0c1446906e0
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 533edd7f-f8fa-f53d-a11a-ec25ffbcea5f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Cart sessions'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e351c6b3-24c8-d1ba-f415-3958cb26e42b
+		summarizeBy: none
+		sourceColumn: Cart sessions
+
+		annotation SummarizationSetBy = User
+
+	column 'Checkout sessions'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 858a091d-7912-fe6d-f27b-84b2d9715312
+		summarizeBy: none
+		sourceColumn: Checkout sessions
+
+		annotation SummarizationSetBy = User
+
+	partition Tracking = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fZZZbsMwDESvEuS7BSRq5VmK3v8aTfjkWp4a/YkAP5jLkCPn6+tpydJnzp8pPz8ez/jx9vz+eGzI3k9T8JKElZPVKqyeLE9h7WQ2hPWTNY05tphZ2DxZ0jp960H6y+lkowjLJ+vKNl26C9t0mV3YpktStumSpYccupRGQm0ihLHKoe3nyeOBqFpsiFP8dhoWxRSSiuK2qWNSkG3qJElomzrDhJ3qmCpg0fsE/kkY8tikR9dS43GxCZW14rHNfKuPhTLWx61AJcqptgZwyWvLV7XHYUWpobwxHhcaMlUOsyk0hCqT0bjSkMq83Yhsy2LWUKMmoWg1qDlVoZOO6Ld3oY4a9UhwoVittn4IeqVodcgtVWG3kle/0hGPjchicVuWK4MVn5q3ofPanCIU25XKu0rRqhqbo5EnW7cuM313lRORXdq138vxdTTp1tZo4piyNjjPiO4yH6xnjElFZGqZsEXDYj6YRg2NBjsn2tOB+21MFpCJV1kW802BKqWWdUcWTCCQ71h0U0/R31+5ZciO4buwUK43hiYsMjW/ZRfdkkAs2CL29j0D9mOrSHyFLCSyds2JdCz8H+jHvXsVPSAmZOuKqIMFM9dVE3lwYB7x/tCo+BKLTekE/xkaTs25vmjskKiH+zJuaFngWM7hu3hl6EPNdQj0f4oll1Ua0v1Z1lvhkwQ+vMdCNI1MSLZ+TIG8w6td1MV8uc41uivsR6VvqBVxT6+/DSbyLgNOl4sE6NsyuOhQ0rZiOhgMmJdnXmv0/QM=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Date" = _t, #"Cart sessions" = _t, #"Checkout sessions" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Cart sessions", Int64.Type}, {"Checkout sessions", Int64.Type}}, "en-US")
+				in
+				    Typed

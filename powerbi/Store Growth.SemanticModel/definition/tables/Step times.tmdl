@@ -1,0 +1,49 @@
+/// Minutes between steps, December and January.
+table 'Step times'
+	lineageTag: b67db33e-16ff-471a-c38c-07410814fb5f
+
+	column Step
+		dataType: string
+		lineageTag: 71e65476-4594-128f-ac9a-aed8a1f596e8
+		summarizeBy: none
+		sourceColumn: Step
+
+		annotation SummarizationSetBy = User
+
+	column Minutes
+		dataType: string
+		lineageTag: 0c3a8113-1bae-fba0-2375-d4ffc1a15cce
+		summarizeBy: none
+		sourceColumn: Minutes
+		sortByColumn: 'Minutes order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Minutes order'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5c000b21-96e9-fbb2-ad1f-a63a3248a9a7
+		summarizeBy: none
+		sourceColumn: Minutes order
+
+		annotation SummarizationSetBy = User
+
+	column 'Timed sessions'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a25a3f3a-e6ff-e4bd-bcc7-5bce170ee404
+		summarizeBy: none
+		sourceColumn: Timed sessions
+
+		annotation SummarizationSetBy = User
+
+	partition 'Step times' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hZCxDoMgEIZfhTBLwh0c0LkP0KmTcTDWxKRJbaj2+StXB22ELv/P8B0cX13LcxsnMY2iG/ruPs6TrIS8Pm59FJCOOkWwQTaVOIZBIVcKj5gHURmuFMb5PGgUcaUgNHmQFPB+lpd0BRK0Qkb5Zucpj17ey9+/sOMJ0iu8QmngOcduaF/9kS2AU3lga4wMluGtNWugDO/MkS/DO3vW/lt6ZxB1KOO/FmF5q2k+", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Step" = _t, #"Minutes" = _t, #"Minutes order" = _t, #"Timed sessions" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Step", type text}, {"Minutes", type text}, {"Minutes order", Int64.Type}, {"Timed sessions", Int64.Type}}, "en-US")
+				in
+				    Typed

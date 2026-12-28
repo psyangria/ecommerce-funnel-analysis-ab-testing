@@ -1,0 +1,279 @@
+table Measures
+	lineageTag: b78f1686-f98a-dd2a-7527-e9b88cf3b758
+
+	/// All visits
+	measure Sessions =
+			SUM(Funnel[Session count])
+		formatString: #,0
+		displayFolder: 1 Funnel
+		lineageTag: 3cbba4f9-ed7f-4977-efbe-eeac5f9b2620
+
+	/// Sessions with a product view of any kind
+	measure 'Saw products' =
+			SUM(Funnel[Saw products count])
+		formatString: #,0
+		displayFolder: 1 Funnel
+		lineageTag: 02f2c050-4d41-83b7-5f1e-83ae1c841d11
+
+	/// Sessions that began checkout
+	measure Checkouts =
+			SUM(Funnel[Checkout count])
+		formatString: #,0
+		displayFolder: 1 Funnel
+		lineageTag: e199988a-cfde-1787-7d51-0343b3fd7221
+
+	/// Sessions with a purchase
+	measure Purchases =
+			SUM(Funnel[Purchase count])
+		formatString: #,0
+		displayFolder: 1 Funnel
+		lineageTag: 9455a1c7-2f0a-d1c1-f5ae-f1f6415368ad
+
+	/// Purchases per session
+	measure 'Purchase rate' =
+			DIVIDE([Purchases], [Sessions])
+		formatString: 0.00%
+		displayFolder: 1 Funnel
+		lineageTag: 2c226c14-241e-6063-6227-2ddee4e66538
+
+	/// Purchases per checkout session
+	measure 'Checkout completion' =
+			DIVIDE([Purchases], [Checkouts])
+		formatString: 0.0%
+		displayFolder: 1 Funnel
+		lineageTag: 417e4e84-aff5-0bf2-840f-bbf01564ce11
+
+	/// Share of the purchases across all selected sources
+	measure 'Share of purchases' =
+			DIVIDE([Purchases], CALCULATE([Purchases], ALLSELECTED('Source')))
+		formatString: 0%
+		displayFolder: 1 Funnel
+		lineageTag: b716f5e4-df62-903d-71be-32b0c54cf109
+
+	/// Drives the funnel chart
+	measure 'Sessions at step' =
+			SWITCH(
+			    SELECTEDVALUE('Step'[Step order]),
+			    1, [Sessions],
+			    2, [Saw products],
+			    3, [Checkouts],
+			    4, [Purchases]
+			)
+		formatString: #,0
+		displayFolder: 1 Funnel
+		lineageTag: d7a6ff40-9f9e-175d-5255-8e92153b9ba9
+
+	/// Recorded revenue. Most purchases from 26 January have no value
+	measure Revenue =
+			SUM(Funnel[Revenue amount])
+		formatString: $#,0
+		displayFolder: 2 Revenue
+		lineageTag: fb3686fb-22e4-22f8-118d-9dedc1bd8c62
+
+	/// Uses only purchases with a recorded value
+	measure 'Average order value' =
+			DIVIDE([Revenue], SUM(Funnel[Orders with a value]))
+		formatString: $#,0.00
+		displayFolder: 2 Revenue
+		lineageTag: 8a5addd9-8539-22d9-e3b7-2ef7dc491566
+
+	/// Any order
+	measure 'Sessions with a cart event' =
+			SUM(Tracking[Cart sessions])
+		formatString: #,0
+		displayFolder: 3 Tracking
+		lineageTag: ab549bc6-d140-eced-2586-e17e3d5ce05b
+
+	/// Any order
+	measure 'Sessions with a checkout event' =
+			SUM(Tracking[Checkout sessions])
+		formatString: #,0
+		displayFolder: 3 Tracking
+		lineageTag: 8c231afa-9df8-5991-70b2-315f89d6d3c7
+
+	/// Events, not sessions
+	measure 'Purchase events' =
+			SUM('Order values'[Purchase events])
+		formatString: #,0
+		displayFolder: 3 Tracking
+		lineageTag: 64bc0e6a-5512-849f-da27-2e3ade547f2a
+
+	/// Events on single product pages
+	measure 'Events sent' =
+			SUM('Event pages'[Events])
+		formatString: #,0
+		displayFolder: 3 Tracking
+		lineageTag: bc213629-0069-ce7c-6a0e-d1169cb98702
+
+	/// Share of checkout sessions with no cart event before checkout
+	measure 'Checkouts with no earlier cart' =
+			DIVIDE([Checkouts] - SUM(Funnel[Checkout after cart count]), [Checkouts])
+		formatString: 0%
+		displayFolder: 3 Tracking
+		lineageTag: 44fd9e0e-2fb1-15f1-becc-786ea6d26504
+
+	/// Sessions by the page where they first saw products
+	measure 'Starting sessions' =
+			SUM('Session starts'[Start sessions])
+		formatString: #,0
+		displayFolder: 3 Tracking
+		lineageTag: 8058bcb9-189e-4e5c-580b-0a559ccbd2d8
+
+	/// Share of product-viewing sessions with a cart event
+	measure 'Cart rate' =
+			DIVIDE(SUM('Session starts'[Start carts]), [Starting sessions])
+		formatString: 0.0%
+		displayFolder: 3 Tracking
+		lineageTag: b915eac1-3343-500f-157f-10fc96f54749
+
+	/// Leaves out sessions that started on that one product page
+	measure 'Cart rate without the Dino Tee' =
+			CALCULATE([Cart rate], 'Session starts'[Started on] <> "Google Dino Game Tee")
+		formatString: 0.0%
+		displayFolder: 3 Tracking
+		lineageTag: 5ee7ef61-be17-599e-8d49-92aa4e486de9
+
+	/// Share of the sessions that made this step
+	measure 'Share of timed sessions' =
+			DIVIDE(SUM('Step times'[Timed sessions]), CALCULATE(SUM('Step times'[Timed sessions]), ALLSELECTED('Step times'[Minutes], 'Step times'[Minutes order])))
+		formatString: 0%
+		displayFolder: 4 Customers
+		lineageTag: c010c6a5-3029-83ff-2a0d-30a3f8f020ff
+
+	/// New users active again that many weeks later
+	measure 'Return rate' =
+			DIVIDE(SUM(Retention[Returned users]), SUM(Retention[New users]))
+		formatString: 0.0%
+		displayFolder: 4 Customers
+		lineageTag: eed5329a-c116-e593-e84a-53635c08d7c0
+
+	/// December and January
+	measure 'Item revenue' =
+			SUM(Products[Product revenue])
+		formatString: $#,0
+		displayFolder: 5 Products
+		lineageTag: b59e4ece-2a65-e6fa-3f71-a0b5b6fbc839
+
+	/// December and January
+	measure Units =
+			SUM(Products[Units sold])
+		formatString: #,0
+		displayFolder: 5 Products
+		lineageTag: 0e6ec61f-8948-a069-9b86-a4197b57965d
+
+	/// Share of the products selected
+	measure 'Revenue share' =
+			DIVIDE([Item revenue], CALCULATE([Item revenue], ALLSELECTED(Products)))
+		formatString: 0%
+		displayFolder: 5 Products
+		lineageTag: 3fccdb6c-0c30-f9b4-7cb5-7b82532e7810
+
+	/// Sessions starting on this page that reach checkout after a cart event
+	measure 'Page checkout rate' =
+			DIVIDE(SUM('Listing pages'[Page checkouts]), SUM('Listing pages'[Page sessions]))
+		formatString: 0.0%
+		displayFolder: 5 Products
+		lineageTag: 3ce0377d-324e-7aeb-8b72-6f9cb9efb5d3
+
+	/// December and January
+	measure 'Sessions starting here' =
+			SUM('Listing pages'[Page sessions])
+		formatString: #,0
+		displayFolder: 5 Products
+		lineageTag: 0c9d6d07-e1ad-e98f-1ff9-a54b5969e87d
+
+	/// 10% if nothing is selected
+	measure 'Chosen improvement' =
+			SELECTEDVALUE(Improvement[Value], 0.1)
+		formatString: 0%
+		displayFolder: 6 Decision
+		lineageTag: bddae5d1-ea27-d4ba-129c-3f258a190c38
+
+	/// The baseline month
+	measure 'January purchases' =
+			CALCULATE([Purchases], REMOVEFILTERS('Date'), 'Date'[Month number] = 202101)
+		formatString: #,0
+		displayFolder: 6 Decision
+		lineageTag: 677a6960-a0fd-5c15-137a-7faca0d0c3b6
+
+	/// The baseline rate
+	measure 'January completion' =
+			CALCULATE([Checkout completion], REMOVEFILTERS('Date'), 'Date'[Month number] = 202101)
+		formatString: 0.0%
+		displayFolder: 6 Decision
+		lineageTag: a5bd6959-cb5d-e53b-c8f7-effbf10f5565
+
+	/// If the improvement is real
+	measure 'Completion after improvement' =
+			[January completion] * (1 + [Chosen improvement])
+		formatString: 0.0%
+		displayFolder: 6 Decision
+		lineageTag: 66e7896d-6489-b69a-e364-e29d41114fb0
+
+	/// 1-25 January, before order values went missing
+	measure 'January revenue per purchase' =
+			CALCULATE(
+			    DIVIDE([Revenue], [Purchases]),
+			    REMOVEFILTERS('Date'),
+			    'Date'[Date] >= DATE(2021, 1, 1) && 'Date'[Date] <= DATE(2021, 1, 25)
+			)
+		formatString: $#,0.00
+		displayFolder: 6 Decision
+		lineageTag: fb12abd2-3e4f-ec06-7e27-01f4594c62cb
+
+	/// A scenario, not a forecast
+	measure 'Extra purchases a month' =
+			[January purchases] * [Chosen improvement]
+		formatString: #,0
+		displayFolder: 6 Decision
+		lineageTag: 43554787-e55d-91c5-25bf-3d80d39f74d8
+
+	/// A scenario, not a forecast. Revenue, not profit
+	measure 'Extra revenue a month' =
+			[Extra purchases a month] * [January revenue per purchase]
+		formatString: $#,0
+		displayFolder: 6 Decision
+		lineageTag: 7a71db50-26e5-b5f4-1bb6-edfd3e980ab9
+
+	/// 5% two-sided significance, 80% power
+	measure 'Users needed per group' =
+			VAR OldRate = [January completion]
+			VAR NewRate = [Completion after improvement]
+			VAR MidRate = (OldRate + NewRate) / 2
+			VAR SignificanceZ = NORM.S.INV(0.975)
+			VAR PowerZ = NORM.S.INV(0.8)
+			VAR Spread = SignificanceZ * SQRT(2 * MidRate * (1 - MidRate))
+			    + PowerZ * SQRT(OldRate * (1 - OldRate) + NewRate * (1 - NewRate))
+			RETURN
+			    ROUNDUP(DIVIDE(Spread, NewRate - OldRate) ^ 2, 0)
+		formatString: #,0
+		displayFolder: 6 Decision
+		lineageTag: 0eee09fc-3060-17fd-6546-a701cd63e321
+
+	/// At January traffic, both groups
+	measure 'Weeks of recruiting' =
+			VAR UsersPerWeek = CALCULATE([Checkouts], REMOVEFILTERS('Date'), 'Date'[Month number] = 202101) * 7 / 31
+			    * MAX(Assumptions[Users per checkout session])
+			RETURN
+			    DIVIDE(2 * [Users needed per group], UsersPerWeek)
+		formatString: 0.0
+		displayFolder: 6 Decision
+		lineageTag: 26615169-9336-a825-fc71-898412cb563c
+
+	column Note
+		dataType: string
+		isHidden
+		lineageTag: 3bbe4176-96fd-cf6a-3a6e-35a1c8540c5c
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = User
+
+	partition Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCsnILFYoSUzKSVXIz8upVMjIz0kpVshNTSwuLUotVoqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Note" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Note", type text}}, "en-US")
+				in
+				    Typed

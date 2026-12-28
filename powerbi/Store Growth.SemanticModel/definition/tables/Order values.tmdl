@@ -1,0 +1,40 @@
+/// Purchase events with and without a value.
+table 'Order values'
+	lineageTag: 4c740cec-aefe-acfd-04d1-3667b068099b
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 722d016d-e6da-0259-01c2-ccdb925d2483
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Order value'
+		dataType: string
+		lineageTag: 8acc2eb7-c219-7c90-de2b-b0a4186dc700
+		summarizeBy: none
+		sourceColumn: Order value
+
+		annotation SummarizationSetBy = User
+
+	column 'Purchase events'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 64a460e0-2d92-889c-8039-0cf107d96ecd
+		summarizeBy: none
+		sourceColumn: Purchase events
+
+		annotation SummarizationSetBy = User
+
+	partition 'Order values' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hZc7blwxDEW3MpjaBh6p/w5SZQOGCxfpAqQIkvUn9mtE8oq3m+JAj7ojUjpvb0+99HoVeb3k+fJ4fv/1+Pvx88+Pz9/X8/3lsQHKgMKAyoDGgM6AwYDJgEUAuTwgDhAGsCSFJSksSWFJCktSWJIy2TZDks0CGpNUR4QoPaAMCFEWB1S2QmPb6OwTIcrqgBDldMAiRZYrLVJBe8vlCE2rVNDfxQGVAS3dhoL+FgcMVuRkKyySVOzv7gBhKygDCvtEZSs0tkLe3wr62wUlLMnY3w7QiwFCzkNsb3eitJBtxvb2NTQGsDOpg9XAktRFVojtLe5AlOT6/rzc0/v9BvRc5Q0UBlT2icZW6GyFcT4QNzAZsEgNsf9dDdn9fgPJpXQDhQFJ/99AY0AnOcT+9zVMts11nsVfQHq/34SQIuIAGA5gUWb3+w208+V7AzFKlyW44P1HQpjdhxXTdHXEIaDdEfFkLve6/SK+ffzekIre+QapC730c6RGpKPXvkG0o/e+QdpEL36DFEFvfosoevXbDyl69xukF/Tyz5GYbqvo9W+QsdD73+4IGoBNV5AD2HIXsgCDrIk8wK4ykAmkO9KYrlwd2YD9Ukc+kB4YjfFKmUgKXJs05AWu4oLUIP23FSRckB7Y+C4kCGlHFpBw6cgSbDEDaYItZiJRMMgcSBWSXSsaD7MhXbC7hsKQnStF80EUakN2IhRNCCkDyYNlGvQHV7MghbC9MJFE2Iwr0ghXcUEm4XZekEy4BBvyifyfAIOiQamwyyykFfkqYE4MpBbJXFM0JlSRXthyOxKMHIn5KpQMeyU0pBl2lYpEI91RielqQ65xemVstuFOHvKNHKlZdJtz2HInso7TE2LzDrsKNI98lZWd3c0+0ujACNGBDOT0+tocxJZbkYWcLpXNQyyiyEROp25zETc+kI1YZCIfsbU0ZCT2TqlISexkuJCUnC6vTUtON9MmJukfAIZHK0hOTg272UmaLhgeDemJnYZIT7I1wOT4n+z7Pw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Date" = _t, #"Order value" = _t, #"Purchase events" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Order value", type text}, {"Purchase events", Int64.Type}}, "en-US")
+				in
+				    Typed

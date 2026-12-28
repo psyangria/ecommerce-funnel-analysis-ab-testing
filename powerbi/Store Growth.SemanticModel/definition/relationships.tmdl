@@ -1,0 +1,23 @@
+relationship 6e42bce0-d998-0c77-207c-f11bbde357c1
+	fromColumn: Funnel.Date
+	toColumn: Date.Date
+
+relationship 3d631f3a-1a96-76f2-619a-13eb98134b1a
+	fromColumn: Funnel.Visitor
+	toColumn: Visitor.Visitor
+
+relationship 9a84d387-e18b-ac58-dd64-290ec3aae67b
+	fromColumn: Funnel.Source
+	toColumn: Source.Source
+
+relationship c9f4968a-8a38-2efa-8858-6d9243aed89b
+	fromColumn: Tracking.Date
+	toColumn: Date.Date
+
+relationship 327421dc-aaf0-f1a3-f60c-0f0f1cb8f316
+	fromColumn: 'Order values'.Date
+	toColumn: Date.Date
+
+relationship f5069f21-edef-d9e9-5d3c-60fe2742230a
+	fromColumn: 'Session starts'.Date
+	toColumn: Date.Date

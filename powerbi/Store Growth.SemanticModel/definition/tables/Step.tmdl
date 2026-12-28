@@ -1,0 +1,31 @@
+/// Labels for the funnel chart. Not related to other tables.
+table Step
+	lineageTag: 7c54c8fb-4f2d-eb0a-be39-d37475b928a1
+
+	column Step
+		dataType: string
+		lineageTag: db2b58f6-382d-b2e3-b0a1-d4e1f2b78574
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: 'Step order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Step order'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 85e6fea4-dd81-50c5-1625-b01d0714b4e2
+		summarizeBy: none
+		sourceColumn: Step order
+
+		annotation SummarizationSetBy = User
+
+	partition Step = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCssszixJTVHSUVAyVIrVUYhWCk4sVygoyk8pTS4pBgkbQYSdUtMT8xSSM1KTs/NLS0ASxhCJgNKi5IzEYogZJkqxsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Step" = _t, #"Step order" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Step", type text}, {"Step order", Int64.Type}}, "en-US")
+				in
+				    Typed

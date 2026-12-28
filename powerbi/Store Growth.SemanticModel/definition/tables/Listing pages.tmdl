@@ -1,0 +1,40 @@
+/// Sessions by the first listing page seen. Checkouts that follow a cart event.
+table 'Listing pages'
+	lineageTag: e5cabe3b-7d7d-25a8-0a49-f35fbd28d10a
+
+	column 'First listing page'
+		dataType: string
+		lineageTag: 414ec724-190c-ce2c-cf67-577041a62c50
+		summarizeBy: none
+		sourceColumn: First listing page
+
+		annotation SummarizationSetBy = User
+
+	column 'Page sessions'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 33a849bd-c1cf-2d08-7150-39c6f0112761
+		summarizeBy: none
+		sourceColumn: Page sessions
+
+		annotation SummarizationSetBy = User
+
+	column 'Page checkouts'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c9a089d6-a850-b24a-ebaa-39a0ce2d1a54
+		summarizeBy: none
+		sourceColumn: Page checkouts
+
+		annotation SummarizationSetBy = User
+
+	partition 'Listing pages' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("PZLLbsMgEEV/BXnTTaIaMAaWbfqI1McmqaoqyoI4NEEhJsKO0vx97ZlpV0hzZu5cLqxWxZtvbzp2yz7a0PmfYsIKxUsxnrVQxXrCVsXd6eSyj2NNcqvHkxuL7Cudl+eNH2vCaAmsJLZwkYBS41nxEsE8HRFUBoBUNPHuL6BgVQlccqw/5NAeLoMJoLquUJam5q7vEAjcY8n4vdshUBYmuJTkrE/Zs8673OxZ9t05kkJlsNGQ08/BaUtIGdgqaOtjk6ZPOfh2G6/QwGuDS8g0JrucLvYhk3xpoEWSxEvYUl1jqor8Pae0w+yshbfgQpDzo4uRDRwnTc2hq/67l+tDan0GRxpvbSiN1/Dtu/6KurqChDXdc+aOp3PHZilG34wS8AFUDeL/oYXm4DPsVRL21preLfV+k9IBmQBpO8Sw/gU=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"First listing page" = _t, #"Page sessions" = _t, #"Page checkouts" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"First listing page", type text}, {"Page sessions", Int64.Type}, {"Page checkouts", Int64.Type}}, "en-US")
+				in
+				    Typed

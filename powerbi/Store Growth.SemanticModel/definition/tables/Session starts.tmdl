@@ -1,0 +1,50 @@
+/// Where each session first saw products, December and January.
+table 'Session starts'
+	lineageTag: f36517fa-d305-1c7c-cb79-1fd50eef64cd
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 2ac2338a-773a-6776-8372-697a6e281563
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Started on'
+		dataType: string
+		lineageTag: f2dcd322-83e6-f47c-47f0-adce019d4075
+		summarizeBy: none
+		sourceColumn: Started on
+
+		annotation SummarizationSetBy = User
+
+	column 'Start sessions'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4eff3328-a37d-4819-8660-4052b8f3b275
+		summarizeBy: none
+		sourceColumn: Start sessions
+
+		annotation SummarizationSetBy = User
+
+	column 'Start carts'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a6802214-1255-f9a8-b481-3637aa9436e2
+		summarizeBy: none
+		sourceColumn: Start carts
+
+		annotation SummarizationSetBy = User
+
+	partition 'Session starts' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lZnNbhw5DIRfZeBzAojU/z1ALgvsJbcghyAZeA1s4iDrff9kxPZuj/qjgL54YE9RKolUqSh//PigQcNb0bdBHt5cHv54+ufl6fvj5cfnx+vt91777SNJf/j05jKj/3z56/rz8uPn89d/v7z8F6MtjRidQhQn0Hj7iDkR2pugjpg2hYyR3j8/P/59vbx7+v58ef/52/Xy4WpBtx+BIg6USjdKldBMKdbxZSpTSKIJWg8jJkVCO2vuZUwwryCv1iy05kyUio41a6mEZkrS1bIxhRSaINdBRjUR2psg2z5NIRWzlgabGAuhnU2tyTI9hTSaQMT+nlQJ7tRFHEtI8wz9dNo6LjrbAlohtENJLGbKtISzlCzisE2h2JIlE9zhlCpVt7Am2Z7GlgjtTVAoD4KaVEqy6kC0U0pSSJMEFSbnaIchENo5DMUmmDItrDApoKrKSmF0bKvOi14rjFh1QMghbXYtxI5oh1MahXwopbLiVKhWUZT6lrRZlGQhSlrGkuc8syblbfxKaE/oEy4ZNam2+Ho5AHopejpdPtK5Ukd2pDZCe5XaLQ13EYpqkeLYIZk1VRdiIfbltEEqfK/l16sK0MtrZ3I86khFtdOvhPaKeiRtqgmNZ/VXWVvK2B0NhdBexkxRp4i0YpSJEYrRzUgNp0dgh5CJwlR0upSiRIRQidSktFYCM6EuNsV9QDmdMpShaLmpQmDm0zLxqUs+5IAVdSua7ZtVRRey1bGC2opQJT4ocykEW4EQ2imhSDqtqHLR2B/HX6mcKde0RRFVLrZm1qgR2lO5DCoXUeXUuo/5Zo0rkTM79v+ZlN89ndMEajRBLwR26lNpdD1xXnYRBz42ehECe7up9wfGIiIPP6QkNwIvi2EmxHJY1ewQgZ3hzS/GKQLFLds5l53V3aGd8Vu/rzWLKHyjmuWrndDe+EK7X0+XA6pVbqYOu951h/YY1fs72CLaiReEXcSBUdhsK6K9Ozjc64lF9NN7xApnNb1XoB3aK+oMRc1dX8xhO/YAdm6MTqML76e+HgNAL2tuWq/T8JnASYmEdlxcoApy+r3N09dMaId/bXBmuN0rZsdvxhXQXrtXaX9YU5Kd+Yxoj3+m8csJT7mLODgCW5pIIbR35UXa0Xqil9xFeCegEXh1AuYj4zggO4uhE9pbL13C3OcVq2apkdBOBZm/mDKgy3ekQiLKrWHdWqsohHaeeezlRqY125Xl6npNRIr7ye1BYr69V/1kamYOptSprkkFkEenCU1by4doL3l1e7+5D1l3oYnOA/ehyZ70RBOhnYrdXummiLR+gaq0UWy9Nh0WRHu3IBnldSuqVqOBYg7auvmp2a+tulEN5AfX7agKciqL90mJjdAepwAect2SqilyoJhDkfftpaUR2vtH0eZVp5ClzZNSiVRj45BfvQagvYu3g3HQtdEznQ8U4zwASVZCe8kr909eIyIupbyS++T+N4WG7nPd/1JLFZdKXkieuGWOtU5PHDvwktHvxH36BQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Date" = _t, #"Started on" = _t, #"Start sessions" = _t, #"Start carts" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Started on", type text}, {"Start sessions", Int64.Type}, {"Start carts", Int64.Type}}, "en-US")
+				in
+				    Typed

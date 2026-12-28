@@ -1,0 +1,74 @@
+/// Proposed tests. None has been run.
+table 'Test plan'
+	lineageTag: 5dd53178-f261-383f-f69d-62a4bdafa61e
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: f150e147-d12b-bcfd-5576-71b451690dc2
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Test
+		dataType: string
+		lineageTag: 4edc2c61-458a-0aab-0a73-fd9c1c112344
+		summarizeBy: none
+		sourceColumn: Test
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Main measure'
+		dataType: string
+		lineageTag: e5ca2823-512e-7fcb-7807-e0229e728ec1
+		summarizeBy: none
+		sourceColumn: Main measure
+
+		annotation SummarizationSetBy = User
+
+	column 'Rate today'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 52772bbe-9428-16a7-3e79-984c95a84c73
+		summarizeBy: none
+		sourceColumn: Rate today
+
+		annotation SummarizationSetBy = User
+
+	column 'Users per group'
+		dataType: int64
+		formatString: #,0
+		lineageTag: c4dd546a-5548-9b07-9c78-3cb5e79b1397
+		summarizeBy: none
+		sourceColumn: Users per group
+
+		annotation SummarizationSetBy = User
+
+	column 'Weeks in total'
+		dataType: int64
+		formatString: 0
+		lineageTag: 93ef4615-fa4c-c7b5-0791-6d2d54f8b847
+		summarizeBy: none
+		sourceColumn: Weeks in total
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 2d57ca6d-9d54-2b89-60c3-60f9b5ad43d1
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	partition 'Test plan' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dY0xC8MgFIT/ysNZik+jJmvbsUN3yRCMqBRMiUrpv2+Uju3y7nF33GcMQUKBXIKzj62W9t/rbsOSHbxiCTGBhnV555awk0SlRo4omNJKSt5cHOTUdGzn6nL0ya0U0lZgr4nMFAzpxVvMJSYPz8W7vnd2/ti3X/YvHpv0wA6e0pPQXKih2RxHpjsZ/yDnDw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Order" = _t, #"Test" = _t, #"Main measure" = _t, #"Rate today" = _t, #"Users per group" = _t, #"Weeks in total" = _t, #"Status" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Order", Int64.Type}, {"Test", type text}, {"Main measure", type text}, {"Rate today", type number}, {"Users per group", Int64.Type}, {"Weeks in total", Int64.Type}, {"Status", type text}}, "en-US")
+				in
+				    Typed

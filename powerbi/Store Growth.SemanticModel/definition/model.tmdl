@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Date
+ref table Visitor
+ref table Source
+ref table Funnel
+ref table Step
+ref table Tracking
+ref table 'Order values'
+ref table 'Session starts'
+ref table 'Event pages'
+ref table 'Field checks'
+ref table 'Counting methods'
+ref table 'Step times'
+ref table Drivers
+ref table Models
+ref table Retention
+ref table Products
+ref table 'Listing pages'
+ref table 'Test plan'
+ref table Assumptions
+ref table Improvement
+ref table Measures

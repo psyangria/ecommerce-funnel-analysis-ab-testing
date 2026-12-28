@@ -1,0 +1,64 @@
+/// Logistic regression: what goes with reaching checkout. Association, not cause.
+table Drivers
+	lineageTag: c79d01e3-15df-77cb-cd37-addc2022ffce
+
+	column Factor
+		dataType: string
+		lineageTag: 38e6d5a7-00c5-77b1-b141-44229ecd2084
+		summarizeBy: none
+		sourceColumn: Factor
+
+		annotation SummarizationSetBy = User
+
+	column Sessions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 16cd4c68-dae7-94fd-7b2a-7c92eeb0129b
+		summarizeBy: none
+		sourceColumn: Sessions
+
+		annotation SummarizationSetBy = User
+
+	column 'Odds ratio'
+		dataType: double
+		formatString: 0.00
+		lineageTag: e19fda6b-fef9-d34f-fd08-bd05442ab58a
+		summarizeBy: none
+		sourceColumn: Odds ratio
+
+		annotation SummarizationSetBy = User
+
+	column '95% low'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 59870701-d213-7ddf-4d83-9d6c28771548
+		summarizeBy: none
+		sourceColumn: 95% low
+
+		annotation SummarizationSetBy = User
+
+	column '95% high'
+		dataType: double
+		formatString: 0.00
+		lineageTag: dd7cc812-2844-792a-8d16-7cfcfef3929a
+		summarizeBy: none
+		sourceColumn: 95% high
+
+		annotation SummarizationSetBy = User
+
+	column Effect
+		dataType: string
+		lineageTag: fa3b7003-6093-265d-b220-058480ae4e7e
+		summarizeBy: none
+		sourceColumn: Effect
+
+		annotation SummarizationSetBy = User
+
+	partition Drivers = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lZRLa9xAEIT/yrDXGDPT7zkbckwgISfjg7yrtUXWKyOtk7+f0ssEY0wCAonWaL7pqmrd3u6+tZeX4dydH9Kvbuwu/bC7SrvCOfP0QNeF3KtVYqLgUua317XmLKwu1UTFdVlKrjnUmZVcYtng5tQ2w+7uKt3u5FN6bh7aMd23x35o07Ebxkt6HvrDy/4yzhsXU1kIXCoXK8SuuHEsVWIAzLiCISG6VKVIYc4s4pGD9A3388wZm9+vrNSd04j3+8c0tOPLaaVjxxVjIczkGVcWW4q5iEWxaqRMZT2Q4jgCdHGrApGm6pf+kvYf4vtzujy26bF/amdJZvkk1naKg8ShbEY1pK54diHwRVko100mmmpA1zDKJv/F/96c/uKHbnzLrBFWHM7iCBufjTnICgyAOis/E7gIQq7hVegd/s2p2/9sD6mZ+E/9pQN9tn6mImgrlQt7tkByXKnOQcsIGgsjBGZFMpWVShGC45mUUqvHe6p/Paen/r47tYuzuiUIsTWvKpO64mwrxoWLFqU5dbKKW4rXQEkrDkYfiLtvYOQR3UHN7rBGawEXebWPxTK2Z1HcFm4gUSTCUBtP4VvKqyp6hgyCz/hj7qEb2v0sZsgmZmaa5xMwwSabmErGiEpFUCybb11GxsI5b+j2X7psMDbHdhia07TY8OkGiAqrCOOgxYnWJvErwBJMl6ijq80I0YAXGKcp2vYO9seI2OCf1G7D+hqbEnV1ziuZZYxeqQGf6lJFQAlT4lkLfhhZN5fNw0mnOcIR/Q3y7g8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Factor" = _t, #"Sessions" = _t, #"Odds ratio" = _t, #"95% low" = _t, #"95% high" = _t, #"Effect" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Factor", type text}, {"Sessions", Int64.Type}, {"Odds ratio", type number}, {"95% low", type number}, {"95% high", type number}, {"Effect", type text}}, "en-US")
+				in
+				    Typed

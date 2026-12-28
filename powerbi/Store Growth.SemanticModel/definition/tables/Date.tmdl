@@ -1,0 +1,60 @@
+/// One row per day. Related to every daily table.
+table Date
+	lineageTag: 66d644d3-1c97-c90c-9d2a-0e927cff14c9
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: 47b37a8b-e352-1319-8066-a52d54e8076a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Week
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: f5e73c42-3122-5757-6199-ce937eb49faf
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: c89d977a-0d14-4f90-b6ea-ccdebc7995dd
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Month number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab0802d8-a2a7-4003-14a6-d4d597f8167b
+		summarizeBy: none
+		sourceColumn: Month number
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: string
+		lineageTag: 46fba3e1-6297-848a-d155-e91684110017
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rdjPSgMxEMfxV1l6UuhCZvJvc/fkwRcoPayllB6q0FbBt9c1jW48SfZ7/E3C5zQThmw2KzVqepHeyGrd3ZLpNUzp6fW9myrlRORW3Z+e9+fubjeer911PHSn4+VyfDncr7brbkbqL1nSUtLypONJz5OBJyNPDjyZKjIBpBieFJ5UnrQ86XjS82Q1PUI8bhJ5cuDJhJNqeFJ4Unmymp6clpKOJz1PBp6MPDnwZMJJW01PTotIrTa3Qj7sdzWpt+o32T+OL2/j+eOPo5BjIcdBjoecADmz3i+pyRkgJzHOfK1a5AjkKORYyHFzJ6cmx0NOgJwIOQPkJMZRAzlVP+fU5CjkWMhxkOMhJ0BOhJyqn3NqchLjWAM5stiZvpuqvaU4Xxcnp5yIkX84CjkWcspczFKT4yEnQE6EnAFyEuP87C1LHZk7OTU5CjkWchzkeMgJkBMhp+pnaX43JDGOGsgRyFHIsZDjIKfq55yanAA5EXIGyEmMYw3kSLuz/QQ=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Date" = _t, #"Week" = _t, #"Month" = _t, #"Month number" = _t, #"Period" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Week", type date}, {"Month", type text}, {"Month number", Int64.Type}, {"Period", type text}}, "en-US")
+				in
+				    Typed

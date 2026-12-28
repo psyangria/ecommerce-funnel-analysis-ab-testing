@@ -1,0 +1,38 @@
+/// Models trained to 10 January and scored on 11-31 January.
+table Models
+	lineageTag: 9781633b-42dc-aad5-0f87-a2dc773be9c0
+
+	column Model
+		dataType: string
+		lineageTag: b340c940-d01b-4987-cb39-ebee6893bd20
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = User
+
+	column AUC
+		dataType: double
+		formatString: 0.000
+		lineageTag: eea61f3b-393d-77fb-7f02-52b5d89123af
+		summarizeBy: none
+		sourceColumn: AUC
+
+		annotation SummarizationSetBy = User
+
+	column 'Top tenth lift'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 91f15283-52f0-daa6-c042-ca7079737943
+		summarizeBy: none
+		sourceColumn: Top tenth lift
+
+		annotation SummarizationSetBy = User
+
+	partition Models = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Lc67DsMgDIXhV0HMUYSxwfYTdOnUNcrQC0IsIBH6/qVK1l9Hn8622Uca315LzaZ1U9uwi7FujQDAqkqOWTzgv8IaIjsJThwF9ips98Vs9t5yOUZ5m55yT8dRWr0QAlQiFCEH3uuJMHKIIAjshURP49afn5LqMK/WplXzJSCy4JyD86pMpzCL4jwVIjrkSHbffw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Model" = _t, #"AUC" = _t, #"Top tenth lift" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Model", type text}, {"AUC", type number}, {"Top tenth lift", type number}}, "en-US")
+				in
+				    Typed

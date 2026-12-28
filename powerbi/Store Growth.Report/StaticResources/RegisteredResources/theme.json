@@ -1,0 +1,36 @@
+{
+  "name": "Store Growth",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#A9A9A5",
+    "#1B9E77",
+    "#8A63D2",
+    "#C4458A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257DE0",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#191919"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#191919"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#191919"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#4D4D4D"
+    }
+  }
+}

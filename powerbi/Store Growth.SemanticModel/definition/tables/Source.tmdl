@@ -1,0 +1,20 @@
+/// The first source that ever brought the visitor, not the last click.
+table Source
+	lineageTag: 3f4bc131-e344-b99b-1e90-87ce9e2e2572
+
+	column Source
+		dataType: string
+		lineageTag: 8a1e2e08-7e32-7f20-5d0f-385d8807d480
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = User
+
+	partition Source = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8i9KT8zLTFYoTk0sSs5QitVRiFZyySxKTS6BsINS01KLihJzIDz/kozUIgWN3MTi7NQUTYhYQGJmCqr21JzUktQUhaRKBff8/PScVKXYWAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Source" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Source", type text}}, "en-US")
+				in
+				    Typed

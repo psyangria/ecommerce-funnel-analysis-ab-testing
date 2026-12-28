@@ -1,0 +1,47 @@
+/// The same data counted five ways.
+table 'Counting methods'
+	lineageTag: ba073cbf-4d06-7004-45a7-52e66dfd8a7c
+
+	column 'Counting method'
+		dataType: string
+		lineageTag: e6876b97-590c-399b-6091-3d10eaa79ad2
+		summarizeBy: none
+		sourceColumn: Counting method
+
+		annotation SummarizationSetBy = User
+
+	column 'View to cart'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1c99469a-07f3-035f-7a70-fb275f92bd5e
+		summarizeBy: none
+		sourceColumn: View to cart
+
+		annotation SummarizationSetBy = User
+
+	column 'Cart to checkout'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: eeb84012-490e-9f9b-a00d-994b0657fdcd
+		summarizeBy: none
+		sourceColumn: Cart to checkout
+
+		annotation SummarizationSetBy = User
+
+	column 'Checkout to purchase'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: eefc8607-58b4-97bc-9e38-22f33ee4ec2a
+		summarizeBy: none
+		sourceColumn: Checkout to purchase
+
+		annotation SummarizationSetBy = User
+
+	partition 'Counting methods' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fdC9asNAEATgVxGqnbA7+9+nShtSCRcmVmEwMkhu8vY5IzmFwe6OOXa/mxuG/nsZ52XXHabf7jIfx7kdz+fueLiOS7/renoHaVK5ZHqWaOYaR6gymNsFExJrqqbp4ozyNqIW/X7XDf3XuCyny/TS4QouMxFHOIrvjjDEOM0DWRWbI26gqGpxEuMF8zH+vH0epq2MKSwNnipK4r7GRrdl7OBQ13+kTCojhMhZ7NE4TU+beAFtsG0Lq+Q1FgsqJkOpZLFsNASuShwBg9Vz5aGIlGvK7b/K2+vvBjlSoIGGGNsdKYK0bkGc6g3Z/wE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Counting method" = _t, #"View to cart" = _t, #"Cart to checkout" = _t, #"Checkout to purchase" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Counting method", type text}, {"View to cart", type number}, {"Cart to checkout", type number}, {"Checkout to purchase", type number}}, "en-US")
+				in
+				    Typed

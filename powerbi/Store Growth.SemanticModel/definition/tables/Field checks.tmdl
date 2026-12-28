@@ -1,0 +1,64 @@
+/// Which visitor fields show any difference in cart rate.
+table 'Field checks'
+	lineageTag: 034c5ed7-4edf-a237-736c-03e7eb2afb5e
+
+	column Field
+		dataType: string
+		lineageTag: 2daef664-1ae8-9515-ae67-d9967c35ad9a
+		summarizeBy: none
+		sourceColumn: Field
+
+		annotation SummarizationSetBy = User
+
+	column Groups
+		dataType: int64
+		formatString: #,0
+		lineageTag: cef4afe3-ea3e-3dff-6604-ca6080f5019d
+		summarizeBy: none
+		sourceColumn: Groups
+
+		annotation SummarizationSetBy = User
+
+	column 'Lowest cart rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d675fef3-904f-57bb-0cf0-5a3fe87454da
+		summarizeBy: none
+		sourceColumn: Lowest cart rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Highest cart rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7c5631cd-8cf3-6b07-e5fc-839163f2a1bf
+		summarizeBy: none
+		sourceColumn: Highest cart rate
+
+		annotation SummarizationSetBy = User
+
+	column Spread
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fbc983ba-e757-c04b-8f10-84119f519fde
+		summarizeBy: none
+		sourceColumn: Spread
+
+		annotation SummarizationSetBy = User
+
+	column 'Real difference?'
+		dataType: string
+		lineageTag: f6800a17-a944-8677-d2a7-aa9646bb15f0
+		summarizeBy: none
+		sourceColumn: Real difference?
+
+		annotation SummarizationSetBy = User
+
+	partition 'Field checks' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZHNbhQxEIRfxZpzFPV/t68QcSQHxAGtckDIhDkwE9mzQXl7erM7sEhEli27bPXnqj4cprv2PH9r002Z+LTALQmJIqooVQbfVQ3iCoxolcXirAKqRw4zAeCq9Kp/XMuYH5eyfi/r0qaHm3KY3q/HZesvZR5l+9HK50+nh7TXZjKKUGblMNxVCTVjCXBnBb8gk1nZpYpT3lXHt5Af5j62MtZjP/uzS10GSI+Y3hQMVM8yC5NXtRqVxPnyCUQmVVYLdEHS1xpf2rgmrL30th37Mi+P5Xke83btDcmJrGY8wfEHBZniPncUQwZraPkBzkP8g3rX11+j9WsfYmoQf9eL7BQWhA4qZLzLkPtspoNk+9Dfyuz+qfWv28nIeBlb+3nNy7REa5VgAkHe5RPdVVg8b2HHIVA2SsIk+5iJ/g/48Bs=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Field" = _t, #"Groups" = _t, #"Lowest cart rate" = _t, #"Highest cart rate" = _t, #"Spread" = _t, #"Real difference?" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Field", type text}, {"Groups", Int64.Type}, {"Lowest cart rate", type number}, {"Highest cart rate", type number}, {"Spread", type number}, {"Real difference?", type text}}, "en-US")
+				in
+				    Typed

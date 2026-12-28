@@ -1,0 +1,20 @@
+/// First or returning session.
+table Visitor
+	lineageTag: 69e6b944-5b2b-e7d3-16d7-a713121a5374
+
+	column Visitor
+		dataType: string
+		lineageTag: 22f3b91e-ef9c-5139-8978-3069b9ee53a3
+		summarizeBy: none
+		sourceColumn: Visitor
+
+		annotation SummarizationSetBy = User
+
+	partition Visitor = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcsssKi5RKE4tLs7Mz1OK1VGIVgpKLSktysvMS0cIxwIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Visitor" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Visitor", type text}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,50 @@
+/// Confirmed new users only.
+table Retention
+	lineageTag: c7847914-6dfd-8fe6-eac1-1ec2279402f9
+
+	column 'First week'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: d69228ea-a205-f283-0967-9ceee75d24ed
+		summarizeBy: none
+		sourceColumn: First week
+
+		annotation SummarizationSetBy = User
+
+	column 'Weeks later'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 141f3cca-d97c-f969-9809-3639259827c3
+		summarizeBy: none
+		sourceColumn: Weeks later
+
+		annotation SummarizationSetBy = User
+
+	column 'New users'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ac867a44-dedb-101d-4c9c-faf2f9b829da
+		summarizeBy: none
+		sourceColumn: New users
+
+		annotation SummarizationSetBy = User
+
+	column 'Returned users'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1b029a25-90d2-0d0d-0459-366379e88345
+		summarizeBy: none
+		sourceColumn: Returned users
+
+		annotation SummarizationSetBy = User
+
+	partition Retention = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bdVbrsMwCATQrVT5biQYjB9rqbr/bdw82ibjOz+RIx2BwSZ5vRYYbHVfzZfnYzkfdSD3RTFb3s/HjEAIbSgUjKwpVAhtC4WSUcpIlVDvk+lXcSXLsbf0UAiEMEyhYPRvS/0q7oesKJSEfCtGoEqoTNk8byeX/UibcytPBELRqkLBCKZQIeRNpktC3ZWpvO+pScBVW4/tOh4H1xQCoYArFIR8yEiF0Ehlkszc7dNUMg2TGb/S4G7HW53H5EQgFEiFgpBHKFQYuYyUEzKFKqFG2bBavYprNs57y2PyRSDkfSgUjCoUKoSQplByJMhIlRFPJVaPq7qSUHPyRSAEyEjBKLpChdA0cV+UjLwygl3j1GK7/SrdiUDIW1EoGEVTqBDq85ba7euFTwe8KQRCbqZQEBrXvdz/FKvdTg7h5+A0iUAINiG32/ja53+59/v9Bw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"First week" = _t, #"Weeks later" = _t, #"New users" = _t, #"Returned users" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"First week", type date}, {"Weeks later", Int64.Type}, {"New users", Int64.Type}, {"Returned users", Int64.Type}}, "en-US")
+				in
+				    Typed

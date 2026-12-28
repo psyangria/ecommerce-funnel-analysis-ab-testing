@@ -1,0 +1,38 @@
+/// Events on the most-seen single product pages.
+table 'Event pages'
+	lineageTag: a84a6e3e-6c41-b326-5b2d-43b8b7d97cac
+
+	column 'Page type'
+		dataType: string
+		lineageTag: ea307a42-1177-932e-a782-a69df56fc0a6
+		summarizeBy: none
+		sourceColumn: Page type
+
+		annotation SummarizationSetBy = User
+
+	column Event
+		dataType: string
+		lineageTag: 2293e917-b5d7-5456-52be-6543a21dbc48
+		summarizeBy: none
+		sourceColumn: Event
+
+		annotation SummarizationSetBy = User
+
+	column Events
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 36872e30-f05c-7205-d870-2b9c9a903700
+		summarizeBy: none
+		sourceColumn: Events
+
+		annotation SummarizationSetBy = User
+
+	partition 'Event pages' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCs7MS89JVSgoyk8pTS5RKEhMTy1W0lFQCoAKlGWmloP4RpZGRgZKsToKuLU4pqQolOQrJCcWlYC4QNWxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Page type" = _t, #"Event" = _t, #"Events" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Page type", type text}, {"Event", type text}, {"Events", Int64.Type}}, "en-US")
+				in
+				    Typed
